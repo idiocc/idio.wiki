@@ -1,6 +1,31 @@
+<img src="https://raw.github.com/idiocc/core/master/images/session.svg?sanitize=true" align="left" height="100">
+
 Session handles the cookies to implement state persistance with the browser.
 
-<img src="https://raw.github.com/idiocc/core/master/images/session.svg?sanitize=true" align="left" height="100">
+```js
+const { url, app, middleware: { session }, router } = await idio({
+  session: {
+    keys: ['key-a', 'key-b'],
+    config: {
+      httpOnly: true,
+    },
+  },
+})
+app.use(router.routes())
+
+router.get('/signin', session, async (ctx) => {
+  ctx.session.user = 'User'
+  ctx.body = 'You\'ve signed in'
+})
+router.get('/member', session, (ctx) => {
+  ctx.body = ctx.session.user
+})
+
+// NOT using session
+router.get('/member', (ctx) => {
+  ctx.body = ctx.session.user
+})
+```
 
 __<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
 <table>
@@ -33,7 +58,7 @@ __<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
  </tr>
  <tr>
   <td rowSpan="3" align="center">config</td>
-  <td><em><a href="#type-koasessionconfig" title="Configuration passed to `koa-session`.">KoaSessionConfig</a></em></td>
+  <td><em><a href="#type-sessionconfig" title="Configuration for the session middleware.">SessionConfig</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -44,7 +69,7 @@ __<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
  </tr>
 </table>
 
-__<a name="type-koasessionconfig">`KoaSessionConfig`</a>__: Configuration passed to `koa-session`.
+__<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the session middleware.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -59,7 +84,7 @@ __<a name="type-koasessionconfig">`KoaSessionConfig`</a>__: Configuration passed
  <tr></tr>
  <tr>
   <td>
-   Cookie key.
+   The cookie key.
   </td>
  </tr>
  <tr>
@@ -118,65 +143,35 @@ __<a name="type-koasessionconfig">`KoaSessionConfig`</a>__: Configuration passed
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center">valid</td>
-  <td colSpan="2"><em>(arg0: !_goa.Context, arg1: *) => boolean</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   The validation hook: valid session value before use it.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center">beforeSave</td>
-  <td colSpan="2"><em>(arg0: !_goa.Context, arg1: !KoaSession) => boolean</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   The hook before save session.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center">genid</td>
-  <td colSpan="2"><em>(arg0: !_goa.Context) => string</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   The way of generating external session id.
-  </td>
- </tr>
- <tr>
   <td rowSpan="3" align="center">store</td>
-  <td><em>ContextStore</em></td>
+  <td><em><a href="https://github.com/idiocc/session#type-externalstore" title="By implementing this class, the session can be recorded and retrieved from an external store (e.g., a database), instead of cookies.">ExternalStore</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   You can store the session content in external stores (Redis, MongoDB or other DBs) by passing options.store with three methods (these need to be async functions).
+   You can store the session content in external stores (Redis, MongoDB or other DBs) by passing an instance of a store with three methods (these need to be async functions).
   </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center">externalKey</td>
-  <td><em>{ get: function(_goa.Context), set: function(_goa.Context, string) }</em></td>
+  <td><em>{ get: function(<a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">_goa.Context</a>): string, set: function(<a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">_goa.Context</a>, string): void }</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   External key is used the cookie by default, but you can use options.externalKey to customize your own external key methods.
+   When using a store, the external key is recorded in cookies by default, but you can use <code>options.externalKey</code> to customize your own external key methods.
   </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center">ContextStore</td>
-  <td colSpan="2"><em>(arg0: !_goa.Context) => ?</em></td>
+  <td colSpan="2"><em>new (arg0: <a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a>) => <a href="https://github.com/idiocc/session#type-externalstore" title="By implementing this class, the session can be recorded and retrieved from an external store (e.g., a database), instead of cookies.">ExternalStore</a></em></td>
  </tr>
  <tr></tr>
  <tr>
   <td colSpan="2">
-   If your session store requires data or utilities from context, <code>opts.ContextStore</code> is also supported.
+   If your session store requires data or utilities from context, <code>opts.ContextStore</code> can be used to set a constructor for the store that implements the <em>ExternalStore</em> interface.
   </td>
  </tr>
  <tr>
@@ -188,26 +183,6 @@ __<a name="type-koasessionconfig">`KoaSessionConfig`</a>__: Configuration passed
  <tr>
   <td>
    If you want to add prefix for all external session id. It will not work if <code>options.genid(ctx)</code> present.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center">encode</td>
-  <td colSpan="2"><em>(arg0: !Object) => string</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   Use options.encode and options.decode to customize your own encode/decode methods.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center">decode</td>
-  <td colSpan="2"><em>(arg0: string) => !Object</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   Use options.encode and options.decode to customize your own encode/decode methods.
   </td>
  </tr>
  <tr>
@@ -230,6 +205,123 @@ __<a name="type-koasessionconfig">`KoaSessionConfig`</a>__: Configuration passed
  <tr>
   <td>
    Renew session when session is nearly expired, so we can always keep user logged in.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">valid</td>
+  <td colSpan="2"><em>(ctx: <a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a>, sess: !Object) => boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   The validation hook: valid session value before use it.<br/>
+   <kbd><strong>ctx*</strong></kbd> <em><code><a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a></code></em>: The context.<br/>
+   <kbd><strong>sess*</strong></kbd> <em><code>!Object</code></em>: The session to validate.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">beforeSave</td>
+  <td colSpan="2"><em>(ctx: <a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a>, sess: <a href="https://github.com/idiocc/session#type-koasession" title="A private session model.">!KoaSession</a>) => boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   The hook before save session.<br/>
+   <kbd><strong>ctx*</strong></kbd> <em><code><a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a></code></em>: The context.<br/>
+   <kbd><strong>sess*</strong></kbd> <em><code><a href="https://github.com/idiocc/session#type-koasession" title="A private session model.">!KoaSession</a></code></em>: The session.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">genid</td>
+  <td colSpan="2"><em>(ctx: <a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a>) => string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   The way of generating external session id.<br/>
+   <kbd><strong>ctx*</strong></kbd> <em><code><a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a></code></em>: The context.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">encode</td>
+  <td colSpan="2"><em>(sess: !Object) => string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   Use options.encode and options.decode to customize your own encode/decode methods.<br/>
+   <kbd><strong>sess*</strong></kbd> <em><code>!Object</code></em>: The session object to encode.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">decode</td>
+  <td colSpan="2"><em>(sess: string) => !Object</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   Use options.encode and options.decode to customize your own encode/decode methods.<br/>
+   <kbd><strong>sess*</strong></kbd> <em><code>string</code></em>: The session object to decode.
+  </td>
+ </tr>
+</table>
+
+The context will receive the session property.
+
+__<a name="type-session">`Session`</a>__: The session instance accessible via Goa's context.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center"><strong>isNew*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Returns true if the session is new.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>populated*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Populated flag, which is just a boolean alias of <code>.length</code>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>maxAge*</strong></td>
+  <td><em>(number | string)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Get/set cookie's maxAge.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>save*</strong></td>
+  <td><em>() => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Save this session no matter whether it is populated.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>manuallyCommit*</strong></td>
+  <td><em>() => !Promise&lt;void&gt;</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Session headers are auto committed by default. Use this if <code>autoCommit</code> is set to false.
   </td>
  </tr>
 </table>
