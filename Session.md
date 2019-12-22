@@ -53,24 +53,24 @@ router.get('/info', (ctx) => {
 })
 ```
 
-```sh
+```c
 # GET /signin
-. You've signed in.
-. example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzc4MjE0NDcsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+> You've signed in.
+> example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzkyMDUxNDYsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
   path=/
-  expires=Mon, 23 Dec 2019 05:10:21 GMT
+  expires=Mon, 23 Dec 2019 05:33:25 GMT
   httponly
-> example:sess.sig=Fg2zZBSuqzFcClsVdyystZa6rJM
+> example:sess.sig=N4_waxr-B3JYqWYFYmbUykx4DIY
   path=/
-  expires=Mon, 23 Dec 2019 05:10:21 GMT
+  expires=Mon, 23 Dec 2019 05:33:25 GMT
   httponly 
 
 # GET /member
-. You are: User 
+> You are: User 
 
 # GET /info
-# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzc4MjE0NDcsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
-. You are not user.
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzkyMDUxNDYsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+> You are not user.
 ```
 
 <p align="center"><a href="#table-of-contents">
