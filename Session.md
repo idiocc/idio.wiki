@@ -125,7 +125,7 @@ __<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
   [[/.documentary/section-breaks/1.svg]]
 </a></p>
 
-Session configuration is from the <link type="_idio.SessionConfig">`@goa/session`</link> page.
+Session configuration is from the <a href="https://github.com/idiocc/session#type-sessionconfig" title="Configuration for the session middleware.">`@goa/session`</a> page.
 
 __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the session middleware.
 <table>
