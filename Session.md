@@ -1,30 +1,60 @@
 <img src="https://raw.github.com/idiocc/core/master/images/session.svg?sanitize=true" align="left" height="100">
 
-Session handles the cookies to implement state persistance with the browser.
+Session handles the cookies to implement state persistance with the browser. It's recommended to not use session for all routes by default, but extract it via the _Idio_ return and install it manually for each route that requires it.
 
 ```js
-const { url, app, middleware: { session }, router } = await idio({
+const { url, app, middleware: {
+  session, // initialise but don't use everywhere
+}, router } = await idio({
   session: {
     keys: ['key-a', 'key-b'],
     config: {
       httpOnly: true,
+      key: 'example:sess',
     },
   },
 })
+router.use(async (ctx, next) => {
+  console.log('#', ctx.method, ctx.path)
+  await next()
+})
 app.use(router.routes())
 
-router.get('/signin', session, async (ctx) => {
+router.get('/signin', session, (ctx) => {
   ctx.session.user = 'User'
-  ctx.body = 'You\'ve signed in'
+  ctx.body = 'You\'ve signed in.'
 })
 router.get('/member', session, (ctx) => {
-  ctx.body = ctx.session.user
+  ctx.body = 'You are: ' + ctx.session.user
 })
 
 // NOT using session
-router.get('/member', (ctx) => {
-  ctx.body = ctx.session.user
+router.get('/info', (ctx) => {
+  console.log('# Cookie:', ctx.cookies.get('example:sess'))
+  if (ctx.session) {
+    ctx.body = 'Are you user: ' + ctx.session.user
+  } else ctx.body = 'You are not user.'
 })
+```
+
+```sh
+# GET /signin
+> You've signed in.
+> example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzczOTM0MjQsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+  path=/
+  expires=Mon, 23 Dec 2019 05:03:13 GMT
+  httponly
+> example:sess.sig=jHx7MCM68iOik05YbArkBNv_bQU
+  path=/
+  expires=Mon, 23 Dec 2019 05:03:13 GMT
+  httponly 
+
+# GET /member
+> You are: User 
+
+# GET /info
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzczOTM0MjQsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+> You are not user.
 ```
 
 __<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
