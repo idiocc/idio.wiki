@@ -1,6 +1,4 @@
-<a href="https://github.com/idiocc/idio"><img src="https://raw.github.com/idiocc/core/master/images/cors.svg?sanitize=true" align="left" height="100"></a>
-
-When making dynamic requests using JavaScript, such as _Ajax_ or _fetch_, browsers will check if they are allowed by sending an OPTION request first, to receive `CORS` headers. This middleware allows to respond to such requests with allowed security settings.
+<a href="https://github.com/idiocc/idio"><img src="https://raw.github.com/idiocc/core/master/images/cors.svg?sanitize=true" align="left" height="100"></a> When making dynamic requests using JavaScript, such as _Ajax_ or _fetch_, browsers will check if they are allowed by sending an OPTION request first, to receive `CORS` headers. This middleware allows to respond to such requests with allowed security settings.
 
 ---
 
@@ -52,7 +50,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
    { vary: 'Origin',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Sun, 22 Dec 2019 07:30:29 GMT',
+     date: 'Sun, 22 Dec 2019 07:31:44 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -63,7 +61,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
      'access-control-allow-origin': 'http://localhost:5000',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Sun, 22 Dec 2019 07:30:29 GMT',
+     date: 'Sun, 22 Dec 2019 07:31:44 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
