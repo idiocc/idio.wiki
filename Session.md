@@ -125,7 +125,7 @@ __<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
   [[/.documentary/section-breaks/1.svg]]
 </a></p>
 
-Session configuration is from the <a href="https://github.com/idiocc/session#type-sessionconfig" title="Configuration for the session middleware.">`@goa/session`</a> page.
+Session configuration is from the <a href="https://github.com/idiocc/session#type-sessionconfig" title="Configuration for the session middleware.">`@goa/session`</a> package.
 
 __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the session middleware.
 <table>
@@ -272,9 +272,7 @@ __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the sess
  <tr></tr>
  <tr>
   <td colSpan="2">
-   The validation hook: valid session value before use it.<br/>
-   <kbd><strong>ctx*</strong></kbd> <em><code><a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a></code></em>: The context.<br/>
-   <kbd><strong>sess*</strong></kbd> <em><code>!Object</code></em>: The session to validate.
+   The validation hook: valid session value before use it.
   </td>
  </tr>
  <tr>
@@ -284,9 +282,7 @@ __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the sess
  <tr></tr>
  <tr>
   <td colSpan="2">
-   The hook before save session.<br/>
-   <kbd><strong>ctx*</strong></kbd> <em><code><a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a></code></em>: The context.<br/>
-   <kbd><strong>sess*</strong></kbd> <em><code><a href="https://github.com/idiocc/session#type-koasession" title="A private session model.">!KoaSession</a></code></em>: The session.
+   The hook before save session.
   </td>
  </tr>
  <tr>
@@ -296,8 +292,7 @@ __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the sess
  <tr></tr>
  <tr>
   <td colSpan="2">
-   The way of generating external session id.<br/>
-   <kbd><strong>ctx*</strong></kbd> <em><code><a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request.">!_goa.Context</a></code></em>: The context.
+   The way of generating external session id.
   </td>
  </tr>
  <tr>
@@ -307,8 +302,7 @@ __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the sess
  <tr></tr>
  <tr>
   <td colSpan="2">
-   Use options.encode and options.decode to customize your own encode/decode methods.<br/>
-   <kbd><strong>sess*</strong></kbd> <em><code>!Object</code></em>: The session object to encode.
+   Use options.encode and options.decode to customize your own encode/decode methods.
   </td>
  </tr>
  <tr>
@@ -318,8 +312,7 @@ __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the sess
  <tr></tr>
  <tr>
   <td colSpan="2">
-   Use options.encode and options.decode to customize your own encode/decode methods.<br/>
-   <kbd><strong>sess*</strong></kbd> <em><code>string</code></em>: The session object to decode.
+   Use options.encode and options.decode to customize your own encode/decode methods.
   </td>
  </tr>
 </table>
