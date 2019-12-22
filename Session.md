@@ -2,6 +2,22 @@
 
 Session handles the cookies to implement state persistance with the browser. It's recommended to not use session for all routes by default, but extract it via the _Idio_ return and install it manually for each route that requires it.
 
+---
+
+## On This Page
+
+<a name="table-of-contents"></a>
+
+- [On This Page](#on-this-page)
+- [Example](#example)
+  * [`SessionOptions`](#type-sessionoptions)
+  * [`SessionConfig`](#type-sessionconfig)
+  * [`Session`](#type-session)
+
+## Example
+
+The example below configures session middleware, but does not use it (since `use` is not set to `true`). The session is passed to router manually before the actual routing middleware, so that the context will contain the `.session` property. When the session is not added to the router (`/info` path), the `ctx.session` does not exist.
+
 ```js
 const { url, app, middleware: {
   session, // initialise but don't use everywhere
@@ -39,23 +55,29 @@ router.get('/info', (ctx) => {
 
 ```sh
 # GET /signin
-> You've signed in.
-> example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzczOTM0MjQsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+. You've signed in.
+. example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzc4MjE0NDcsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
   path=/
-  expires=Mon, 23 Dec 2019 05:03:13 GMT
+  expires=Mon, 23 Dec 2019 05:10:21 GMT
   httponly
-> example:sess.sig=jHx7MCM68iOik05YbArkBNv_bQU
+> example:sess.sig=Fg2zZBSuqzFcClsVdyystZa6rJM
   path=/
-  expires=Mon, 23 Dec 2019 05:03:13 GMT
+  expires=Mon, 23 Dec 2019 05:10:21 GMT
   httponly 
 
 # GET /member
-> You are: User 
+. You are: User 
 
 # GET /info
-# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzczOTM0MjQsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
-> You are not user.
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwNzc4MjE0NDcsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+. You are not user.
 ```
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/0.svg]]
+</a></p>
+
+The options for _Idio_ contain the `keys` property which must be set.
 
 __<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
 <table>
@@ -98,6 +120,12 @@ __<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
   </td>
  </tr>
 </table>
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/1.svg]]
+</a></p>
+
+Session configuration is from the <link type="_idio.SessionConfig">`@goa/session`</link> page.
 
 __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the session middleware.
 <table>
@@ -296,7 +324,11 @@ __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the sess
  </tr>
 </table>
 
-The context will receive the session property.
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/2.svg]]
+</a></p>
+
+Finally, the context will receive the session property when `session` was used.
 
 __<a name="type-session">`Session`</a>__: The session instance accessible via Goa's context.
 <table>
