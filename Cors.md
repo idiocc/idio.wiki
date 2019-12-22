@@ -62,7 +62,7 @@ On a localhost, the middleware receives `null` as the origin property, so that r
   statusMessage: 'OK' }
 ```
 
-When deploying to a production server, the `NODE_ENV` will be read and only applicable hosts are applied. The server still returns data, but because the `Access-Control-Allow-Origin` header is missing, the browser will not process the response. The header is missing because an array is set as possible origins, if it was set to a string, it will set such header.
+When deploying to a production server, the `NODE_ENV` will be read and only applicable hosts are applied. The server still returns data, but because the `Access-Control-Allow-Origin` header is missing, the browser will not process the response. The header is missing because an array is set as possible origins, if it was set to a string, it will set such header to the value passed in options, and the browser will be responsible to see if origins match. There's no difference security-wise.
 
 ```js
 // GET /api/user FROM http://insecure.com
@@ -71,7 +71,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
    { vary: 'Origin',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Sun, 22 Dec 2019 07:34:05 GMT',
+     date: 'Sun, 22 Dec 2019 07:36:46 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -82,11 +82,13 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
      'access-control-allow-origin': 'http://localhost:5000',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Sun, 22 Dec 2019 07:34:05 GMT',
+     date: 'Sun, 22 Dec 2019 07:36:46 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
 ```
+
+> ^ The `access-control-allow-origin` is missing for the requests from _http://insecure.com_ and the browser won't process the response.
 
 <p align="center"><a href="#table-of-contents">
   [[/.documentary/section-breaks/0.svg]]
