@@ -22,7 +22,7 @@ const { url, app, router, middleware: { cors } } = await idio({
       ['https://www.host.com', 'http://localhost:5000']:
       null,
   },
-})
+}, { port: null })
 const api = new $Router()
 api.get('/user', (ctx) => {
   ctx.body = { id: 3 }
@@ -38,7 +38,28 @@ app.use(router.routes())
 On a localhost, the middleware receives `null` as the origin property, so that requests from any host are allowed.
 
 ```js
-
+// GET /api/user FROM http://insecure.com
+{ body: { id: 3 },
+  headers: 
+   { vary: 'Origin',
+     'access-control-allow-origin': 'http://insecure.com',
+     'content-type': 'application/json; charset=utf-8',
+     'content-length': '8',
+     date: 'Sun, 22 Dec 2019 07:34:05 GMT',
+     connection: 'close' },
+  statusCode: 200,
+  statusMessage: 'OK' }
+// GET /api/user FROM http://localhost:5000
+{ body: { id: 3 },
+  headers: 
+   { vary: 'Origin',
+     'access-control-allow-origin': 'http://localhost:5000',
+     'content-type': 'application/json; charset=utf-8',
+     'content-length': '8',
+     date: 'Sun, 22 Dec 2019 07:34:05 GMT',
+     connection: 'close' },
+  statusCode: 200,
+  statusMessage: 'OK' }
 ```
 
 When deploying to a production server, the `NODE_ENV` will be read and only applicable hosts are applied. The server still returns data, but because the `Access-Control-Allow-Origin` header is missing, the browser will not process the response. The header is missing because an array is set as possible origins, if it was set to a string, it will set such header.
@@ -50,7 +71,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
    { vary: 'Origin',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Sun, 22 Dec 2019 07:31:44 GMT',
+     date: 'Sun, 22 Dec 2019 07:34:05 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -61,7 +82,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
      'access-control-allow-origin': 'http://localhost:5000',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Sun, 22 Dec 2019 07:31:44 GMT',
+     date: 'Sun, 22 Dec 2019 07:34:05 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
