@@ -10,9 +10,9 @@ Session handles the cookies to implement state persistance with the browser. It'
 
 - [On This Page](#on-this-page)
 - [Example](#example)
-  * [`SessionOptions`](#type-sessionoptions)
-  * [`SessionConfig`](#type-sessionconfig)
-  * [`Session`](#type-session)
+- [`SessionOptions`](#type-sessionoptions)
+- [`SessionConfig`](#type-sessionconfig)
+- [`Session`](#type-session)
 
 ## Example
 
