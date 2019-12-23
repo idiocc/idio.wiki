@@ -29,7 +29,7 @@ const { url, app, middleware: {
       key: 'example:sess',
     },
   },
-})
+}, { port: null })
 router.use(async (ctx, next) => {
   console.log('#', ctx.method, ctx.path)
   await next()
@@ -56,20 +56,20 @@ router.get('/info', (ctx) => {
 ```c
 # GET /signin
 > You've signed in.
-> example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwODY0NDU3MDIsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+> example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcxNjk1NjgwNjcsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
   path=/
-  expires=Mon, 23 Dec 2019 07:34:05 GMT
+  expires=Tue, 24 Dec 2019 06:39:28 GMT
   httponly
-> example:sess.sig=_8Zi0sHsQ6JK7DlJ1Uz-SMqUWvo
+> example:sess.sig=ED1m-7LeUXWX8V_F_S22hXT31YE
   path=/
-  expires=Mon, 23 Dec 2019 07:34:05 GMT
+  expires=Tue, 24 Dec 2019 06:39:28 GMT
   httponly 
 
 # GET /member
 > You are: User 
 
 # GET /info
-# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcwODY0NDU3MDIsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcxNjk1NjgwNjcsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
 > You are not user.
 ```
 
