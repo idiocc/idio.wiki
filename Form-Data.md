@@ -17,7 +17,7 @@ __<a name="type-formdataoptions">`FormDataOptions`</a>__
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center">config</td>
-  <td><em><a href="https://github.com/idiocc/multer#type-formdataconfig" title="The configuration for the instance.">_multipart.FormDataConfig</a></em></td>
+  <td><em><a href="#type-_multipartformdataconfig" title="The configuration for the instance.">_multipart.FormDataConfig</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -37,7 +37,7 @@ The actual middleware functions can be generated using `.any`, `.single`, _etc_ 
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center"><ins>constructor</ins></td>
-  <td><em>new (options?: <a href="https://github.com/idiocc/multer#type-formdataconfig" title="The configuration for the instance.">!_multipart.FormDataConfig</a>) => <a href="#type-_multipartformdata" title="An instance to create middleware.">_multipart.FormData</a></em></td>
+  <td><em>new (options?: <a href="#type-_multipartformdataconfig" title="The configuration for the instance.">!_multipart.FormDataConfig</a>) => <a href="#type-_multipartformdata" title="An instance to create middleware.">_multipart.FormData</a></em></td>
  </tr>
  <tr></tr>
  <tr>
