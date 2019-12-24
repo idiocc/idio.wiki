@@ -45,7 +45,7 @@ On a localhost, the middleware receives `null` as the origin property, so that r
      'access-control-allow-origin': 'http://insecure.com',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Mon, 23 Dec 2019 06:42:30 GMT',
+     date: 'Tue, 24 Dec 2019 13:20:31 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -56,7 +56,7 @@ On a localhost, the middleware receives `null` as the origin property, so that r
      'access-control-allow-origin': 'http://localhost:5000',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Mon, 23 Dec 2019 06:42:30 GMT',
+     date: 'Tue, 24 Dec 2019 13:20:31 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -71,7 +71,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
    { vary: 'Origin',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Mon, 23 Dec 2019 06:42:30 GMT',
+     date: 'Tue, 24 Dec 2019 13:24:46 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -82,7 +82,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
      'access-control-allow-origin': 'http://localhost:5000',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Mon, 23 Dec 2019 06:42:30 GMT',
+     date: 'Tue, 24 Dec 2019 13:24:46 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
