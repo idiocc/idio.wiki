@@ -42,8 +42,7 @@ The actual middleware functions can be generated using `.any`, `.single`, _etc_ 
  <tr></tr>
  <tr>
   <td>
-   Creates a new form-data instance.<br/>
-   <kbd>options</kbd> <em><code><a href="https://github.com/idiocc/multer#type-formdataconfig" title="The configuration for the instance.">!_multipart.FormDataConfig</a></code></em> (optional): The options for the instance.
+   Creates a new form-data instance.
   </td>
  </tr>
  <tr>
@@ -53,8 +52,7 @@ The actual middleware functions can be generated using `.any`, `.single`, _etc_ 
  <tr></tr>
  <tr>
   <td>
-   Accept a single file.<br/>
-   <kbd><strong>name*</strong></kbd> <em><code>string</code></em>: The name of the field.
+   Accept a single file.
   </td>
  </tr>
  <tr>
@@ -64,9 +62,7 @@ The actual middleware functions can be generated using `.any`, `.single`, _etc_ 
  <tr></tr>
  <tr>
   <td>
-   Accept multiple files.<br/>
-   <kbd><strong>name*</strong></kbd> <em><code>string</code></em>: The name of the field.<br/>
-   <kbd><strong>maxFiles*</strong></kbd> <em><code>string</code></em>: The maximum number of files.
+   Accept multiple files.
   </td>
  </tr>
  <tr>
@@ -76,8 +72,7 @@ The actual middleware functions can be generated using `.any`, `.single`, _etc_ 
  <tr></tr>
  <tr>
   <td>
-   Accept files according to the configured fields.<br/>
-   <kbd><strong>fields*</strong></kbd> <em><code>!Array&lt;<a href="https://github.com/idiocc/multer#type-formdatafield" title="The item to use in the `.fields` method.">_multipart.FormDataField</a>&gt;</code></em>: The fields to accept.
+   Accept files according to the configured fields.
   </td>
  </tr>
  <tr>
@@ -106,7 +101,7 @@ The actual middleware functions can be generated using `.any`, `.single`, _etc_ 
   [[/.documentary/section-breaks/1.svg]]
 </a></p>
 
-The configuration is from the <a href="https://github.com/idiocc/multer#type-formdata" title="An instance to create middleware.">`@multipart/form-data`</a> package.
+The configuration is from the <a href="https://github.com/idiocc/multer#type-formdataconfig" title="The configuration for the instance.">`@multipart/form-data`</a> package.
 
 <strong><a name="type-_multipartformdataconfig">`_multipart.FormDataConfig`</a></strong>: The configuration for the instance.
 <table>
