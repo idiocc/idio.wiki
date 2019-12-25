@@ -71,7 +71,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
    { vary: 'Origin',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Wed, 25 Dec 2019 09:16:04 GMT',
+     date: 'Wed, 25 Dec 2019 09:18:28 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -82,7 +82,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
      'access-control-allow-origin': 'http://localhost:5000',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Wed, 25 Dec 2019 09:16:05 GMT',
+     date: 'Wed, 25 Dec 2019 09:18:28 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }

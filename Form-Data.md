@@ -9,7 +9,7 @@ File uploads on the internet are usually performed by attaching files to a form,
 
 _Form Data_ options currently don't support any options. The instance of _FormData_ must be accessed via the `middleware` return property.
 
-__<a name="type-formdataoptions">`FormDataOptions`</a>__
+__<a name="type-formdataoptions">`FormDataOptions`</a>__: Options for Form Data (and file uploads) streams handling.
 <table>
  <thead><tr>
   <th>Name</th>
