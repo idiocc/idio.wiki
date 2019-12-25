@@ -1,0 +1,225 @@
+<img src="https://raw.github.com/idiocc/core/master/images/frontend.svg?sanitize=true" align="left" height="100">
+
+Modern browsers support pretty much all JavaScript features that are used to write modern code. Therefore, if a front-end package publishes its source code, it's possible to just execute it in the browser, without compiling or transpiling it. The only problem is that browser won't be able to handle `import packageName from 'package-name'`, since modules must be imported by path. Therefore, the frontend middleware will patch the source code to update those cases.
+
+This middleware also allows to serve JSX files by transpiling them on-the-fly using a sinple JSX parser (no proper ASTs). Although there are some [limitations](#todo--jsx-limitations), the parser works great
+
+
+_Front End_ options just extend the _Front End_ <a href="https://github.com/idiocc/frontend#type-frontendconfig" title="Options for the middleware.">configuration record</a>, providing the `.use` method.
+
+__<a name="type-frontendoptions">`FrontEndOptions`</a> extends <a href="#type-frontendconfig" title="Options for the middleware.">`FrontEndConfig`</a>__: Options for the frontend.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+  <th>Default</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center">use</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>false</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Use this middleware for every request.
+  </td>
+ </tr>
+</table>
+
+__<a name="type-frontendconfig">`FrontEndConfig`</a>__: Options for the middleware.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+  <th>Default</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center">directory</td>
+  <td><em>(string | !Array&lt;string&gt;)</em></td>
+  <td rowSpan="3"><code>frontend</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The directory or directories from which to serve files.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">mount</td>
+  <td><em>string</em></td>
+  <td rowSpan="3"><code>.</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The directory on which to mount. The dirname must be inside the mount. E.g., to serve <code>example/src/index.js</code> from <code>/src/index.js</code>, the <strong>mount</strong> is <code>example/src</code> and <strong>directory</strong> is <code>src</code>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">override</td>
+  <td><em>!Object&lt;string, string&gt;</em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Instead of resolving the <em>package.json</em> path for packages and looking up the module and main fields, paths can be passed manually in the override. E.g., <code>{ preact: '/node_modules/preact/src/preact.js' }</code> will serve the source code of <em>Preact</em> instead of the resolved dist version.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">pragma</td>
+  <td><em>string</em></td>
+  <td rowSpan="3"><code>import { h } from 'preact'</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The pragma function to import. This enables to skip writing <code>h</code> at the beginning of each file. JSX will be transpiled to have <code>h</code> pragma, therefore to use React it's possible to do <code>import { createElement: h } from 'react'</code>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">log</td>
+  <td><em>(boolean | !Function)</em></td>
+  <td rowSpan="3"><code>false</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Log to console when source files were patched.
+  </td>
+ </tr>
+</table>
+
+The middleware will assign the `etag` on the response which is equal to the date when the patched file changed. This means that the browser will cache the file without the middleware having to do the work again which is useful to speed up development by preserving memory.
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/0.svg]]
+</a></p>
+
+## Example
+
+By default, the `frontend` directory is used to serve files, but it can be changes and multiple folders can be specified in the config. Files can be served without the extension, and when requesting a directory, the middleware will redirect to the index file. Scripts can also import CSS styles, and the middleware will serve them via dynamic JS.
+
+```js
+const { url, app } = await idio({
+  async log(ctx, next) {
+    console.log('//', ctx.method, ctx.path)
+    await next()
+  },
+  frontend: {
+    use: true,
+    directory: [
+      'example/wiki/frontend',
+      'example/frontend',
+    ],
+  },
+})
+```
+
+```jsx
+// GET /example/wiki/frontend/index
+import { h } from '/node_modules/preact/dist/preact.module.js'
+import { render, Component } from '/node_modules/preact/dist/preact.module.js'
+import './style.css'
+
+class Example extends Component {
+  render() {
+    return (h('div',{className:"example"},
+      `Idio Web Server.`
+    ))
+  }
+}
+
+render(Example, document.body)
+
+// GET /example/wiki/frontend
+/*
+ * status: 302,
+ * location: /example/wiki/frontend/index.jsx 
+ */
+
+// GET /example/wiki/frontend/style.css
+function __$styleInject(css = '') {
+  const head = document.head
+  const style = document.createElement('style')
+  style.type = 'text/css'
+  if (style.styleSheet){
+    style.styleSheet.cssText = css
+  } else {
+    style.appendChild(document.createTextNode(css))
+  }
+  head.appendChild(style)
+}
+const style = `body {
+  font-size: large;
+}`
+__$styleInject(style)
+```
+
+### Mounting
+
+The paths used to serve front-end files will have to contain the path to the frontend dir passed during configuration. To mount them on a separate path, the `mount` config option can be used, however the served folder must be inside of the mount point as shown below.
+
+```js
+const { url, app } = await idio({
+  async log(ctx, next) {
+    console.log('//', ctx.method, ctx.path)
+    await next()
+  },
+  // serves from example/wiki/frontend at /frontend
+  frontend: {
+    use: true,
+    directory: 'frontend',
+    mount: 'example/wiki',
+  },
+}, { port: null })
+```
+
+```jsx
+// GET /frontend/index
+import { h } from '/../../node_modules/preact/dist/preact.module.js'
+import { render, Component } from '/../../node_modules/preact/dist/preact.module.js'
+import './style.css'
+
+class Example extends Component {
+  render() {
+    return (h('div',{className:"example"},
+      `Idio Web Server.`
+    ))
+  }
+}
+
+render(Example, document.body)
+```
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/1.svg]]
+</a></p>
+
+## TODO & JSX Limitations
+
+1. Front-end development isn't fully efficient without reloading modules as they are updated, therefore the next version will include hot-module reload.
+1. JSX does not support comments like that right now
+    ```jsx
+    render(<div>
+      {/* hello world */}
+    </div>)
+    ```
+1. No curly braces in components' attributes are allowed.
+    ```jsx
+    render(<div title="hello{world}"/>)
+    ```
+1. No `>` sign inside components is permitted. Use `&gt` or take comparisons outside JSX tag.
+    ```jsx
+    // won't work
+    render(<div title="hello > world">
+      {(length > 10) && <span>Next Page</span>}
+    </div>)
+
+    // updated
+    const hasNextPage = length > 10
+    render(<div title="hello &gt; world">
+      {hasNextPage && <span>Next Page</span>}
+    </div>)
+    ```

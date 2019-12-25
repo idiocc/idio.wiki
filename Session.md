@@ -56,20 +56,20 @@ router.get('/info', (ctx) => {
 ```c
 # GET /signin
 > You've signed in.
-> example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcyODE0NjIyOTEsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+> example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzczNDkwMjU0ODAsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
   path=/
-  expires=Wed, 25 Dec 2019 13:44:22 GMT
+  expires=Thu, 26 Dec 2019 08:30:25 GMT
   httponly
-> example:sess.sig=vDLc33MXeUImvI96z5TsIogPKwg
+> example:sess.sig=3-W4Pk6QUfhGdp81h5XxYh5clac
   path=/
-  expires=Wed, 25 Dec 2019 13:44:22 GMT
+  expires=Thu, 26 Dec 2019 08:30:25 GMT
   httponly 
 
 # GET /member
 > You are: User 
 
 # GET /info
-# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzcyODE0NjIyOTEsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzczNDkwMjU0ODAsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
 > You are not user.
 ```
 
