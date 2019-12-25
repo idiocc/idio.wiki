@@ -166,3 +166,119 @@ The configuration is from the <a href="https://github.com/idiocc/multer#type-for
   </td>
  </tr>
 </table>
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/2.svg]]
+</a></p>
+
+If files, or file, were extracted from the request, they will be assigned to `ctx` on `.file` or `.files` property. The type of this variable depends on the way the middleware was setup (`.fields`/`.files`/`.file`).
+
+<strong><a name="type-_multipartformdatafile">`_multipart.FormDataFile`</a></strong>: The information about each file.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center"><strong>fieldname*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The field name specified in the form.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>originalname*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The name of the file on the user's computer.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>encoding*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The encoding type of the file.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>mimetype*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The mime type of the file.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>size*</strong></td>
+  <td><em>number</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The size of the file in bytes.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>destination*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The folder to which the file has been saved. Set by <em>DiskStorage</em>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>filename*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The name of the file within the <code>destination</code>. Set by <em>DiskStorage</em>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>path*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The full path to the uploaded file. Set by <em>DiskStorage</em>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>buffer*</strong></td>
+  <td><em>Buffer</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The <code>Buffer</code> of the entire file. Set by <em>MemoryStorage</em>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>stream*</strong></td>
+  <td><em><a href="https://nodejs.org/api/stream.html#stream_readable_streams" title="A stream that pushes data when it becomes available.">stream.Readable</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The <em>Readable</em> stream with the file data. This stream should not be read other than by a storage engine.
+  </td>
+ </tr>
+</table>
+
+The request object on the context will also be assigned the `.body` property with parsed key-value pairs.
