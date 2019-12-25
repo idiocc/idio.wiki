@@ -2,6 +2,7 @@
 
 Session handles the cookies to implement state persistance with the browser. It's recommended to not use session for all routes by default, but extract it via the _Idio_ return and install it manually for each route that requires it.
 
+
 ---
 
 ## On This Page
@@ -24,10 +25,8 @@ const { url, app, middleware: {
 }, router } = await idio({
   session: {
     keys: ['key-a', 'key-b'],
-    config: {
-      httpOnly: true,
-      key: 'example:sess',
-    },
+    httpOnly: true,
+    key: 'example:sess',
   },
 }, { port: null })
 router.use(async (ctx, next) => {
@@ -56,20 +55,22 @@ router.get('/info', (ctx) => {
 ```c
 # GET /signin
 > You've signed in.
-> example:sess=eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzczNDkwMjU0ODAsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
-  path=/
-  expires=Thu, 26 Dec 2019 08:30:25 GMT
-  httponly
-> example:sess.sig=3-W4Pk6QUfhGdp81h5XxYh5clac
-  path=/
-  expires=Thu, 26 Dec 2019 08:30:25 GMT
-  httponly 
+[ { name: 'example:sess',
+    value: 'eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzczNTg3OTQ0ODUsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==',
+    path: '/',
+    expires: 'Thu, 26 Dec 2019 11:13:14 GMT',
+    httponly: true },
+  { name: 'example:sess.sig',
+    value: 'fWbAWXIoKwqb8-wriQYT02ENvGo',
+    path: '/',
+    expires: 'Thu, 26 Dec 2019 11:13:14 GMT',
+    httponly: true } ]
 
 # GET /member
 > You are: User 
 
 # GET /info
-# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzczNDkwMjU0ODAsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1NzczNTg3OTQ0ODUsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
 > You are not user.
 ```
 
@@ -77,55 +78,47 @@ router.get('/info', (ctx) => {
   [[/.documentary/section-breaks/0.svg]]
 </a></p>
 
-The options for _Idio_ contain the `keys` property which must be set.
+The options for _Idio_ session allow to pass the `keys` property to set on the app, a manually created _Keygrip_ instance, or to specify an algorithm with which _Keygrip_ should be created.
 
-__<a name="type-sessionoptions">`SessionOptions`</a>__: Options for the session.
+__<a name="type-sessionoptions">`SessionOptions`</a> extends <a href="#type-sessionconfig" title="Configuration for the session middleware.">`SessionConfig`</a>__: Options for the session that extend the session config.
 <table>
  <thead><tr>
   <th>Name</th>
   <th>Type &amp; Description</th>
-  <th>Default</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><strong>keys*</strong></td>
+  <td rowSpan="3" align="center">keys</td>
   <td><em>!Array&lt;string&gt;</em></td>
-  <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   A set of keys to be installed in <code>app.keys</code>.
+   A set of keys to be installed in <code>app.keys</code>, if signing cookies. Required by default, but can be omitted when setting the <code>signed</code> config option to <code>false</code>.
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center">use</td>
-  <td><em>boolean</em></td>
-  <td rowSpan="3"><code>false</code></td>
+  <td rowSpan="3" align="center">algorithm</td>
+  <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   Use this middleware for every request.
+   Optional algorithm for <em>Keygrip</em>, e.g., <code>sha512</code> (default is <code>sha1</code>).
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center">config</td>
-  <td><em><a href="#type-sessionconfig" title="Configuration for the session middleware.">SessionConfig</a></em></td>
-  <td rowSpan="3">-</td>
+  <td rowSpan="3" align="center">keygrip</td>
+  <td><em><a href="https://github.com/idiocc/cookies/wiki/Keygrip#type-keygrip" title="Signing and verifying data (such as cookies or URLs) through a rotating credential system.">!_goa.Keygrip</a></em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   The <code>koa-session</code> configuration.
+   A custom <code>Keygrip</code> instance.
   </td>
  </tr>
 </table>
 
-<p align="center"><a href="#table-of-contents">
-  [[/.documentary/section-breaks/1.svg]]
-</a></p>
-
-Session configuration is from the <a href="https://github.com/idiocc/session#type-sessionconfig" title="Configuration for the session middleware.">`@goa/session`</a> package.
+Options extend session configuration from the <a href="https://github.com/idiocc/session#type-sessionconfig" title="Configuration for the session middleware.">`@goa/session`</a> package.
 
 __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the session middleware.
 <table>
@@ -318,7 +311,7 @@ __<a name="type-sessionconfig">`SessionConfig`</a>__: Configuration for the sess
 </table>
 
 <p align="center"><a href="#table-of-contents">
-  [[/.documentary/section-breaks/2.svg]]
+  [[/.documentary/section-breaks/1.svg]]
 </a></p>
 
 Finally, the context will receive the session property when `session` was used.

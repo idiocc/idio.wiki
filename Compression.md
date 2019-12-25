@@ -47,15 +47,15 @@ router.get('/raw/:filename', (ctx) => {
 { vary: 'Accept-Encoding',
   'content-type': 'text/plain; charset=utf-8',
   'content-encoding': 'gzip',
-  date: 'Wed, 25 Dec 2019 08:30:25 GMT',
+  date: 'Wed, 25 Dec 2019 11:13:14 GMT',
   connection: 'close',
   'transfer-encoding': 'chunked' }
 
 // GET /raw/session.js
 { vary: 'Accept-Encoding',
   'content-type': 'application/octet-stream',
-  'content-length': '1513',
-  date: 'Wed, 25 Dec 2019 08:30:25 GMT',
+  'content-length': '1956',
+  date: 'Wed, 25 Dec 2019 11:13:14 GMT',
   connection: 'close' }
 ```
 
