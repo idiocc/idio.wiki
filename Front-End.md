@@ -119,8 +119,8 @@ const { url, app } = await idio({
 
 ```jsx
 // GET /example/wiki/frontend/index
-import { h } from '/node_modules/preact/dist/preact.module.js'
-import { render, Component } from '/node_modules/preact/dist/preact.module.js'
+import { h } from '/node_modules/preact/dist/preact.mjs'
+import { render, Component } from '/node_modules/preact/dist/preact.mjs'
 import './style.css'
 
 class Example extends Component {
@@ -178,8 +178,8 @@ const { url, app } = await idio({
 
 ```jsx
 // GET /frontend/index
-import { h } from '/../../node_modules/preact/dist/preact.module.js'
-import { render, Component } from '/../../node_modules/preact/dist/preact.module.js'
+import { h } from '/../../node_modules/preact/dist/preact.mjs'
+import { render, Component } from '/../../node_modules/preact/dist/preact.mjs'
 import './style.css'
 
 class Example extends Component {
