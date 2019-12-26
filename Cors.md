@@ -1,5 +1,6 @@
 <a href="https://github.com/idiocc/idio"><img src="https://raw.github.com/idiocc/core/master/images/cors.svg?sanitize=true" align="left" height="100"></a> When making dynamic requests using JavaScript, such as _Ajax_ or _fetch_, browsers will check if they are allowed by sending an OPTION request first, to receive `CORS` headers. This middleware allows to respond to such requests with allowed security settings.
 
+
 ---
 
 ## On This Page
@@ -45,7 +46,7 @@ On a localhost, the middleware receives `null` as the origin property, so that r
      'access-control-allow-origin': 'http://insecure.com',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Thu, 26 Dec 2019 11:07:19 GMT',
+     date: 'Thu, 26 Dec 2019 11:33:37 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -56,7 +57,7 @@ On a localhost, the middleware receives `null` as the origin property, so that r
      'access-control-allow-origin': 'http://localhost:5000',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Thu, 26 Dec 2019 11:07:19 GMT',
+     date: 'Thu, 26 Dec 2019 11:33:37 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -71,7 +72,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
    { vary: 'Origin',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Thu, 26 Dec 2019 11:07:19 GMT',
+     date: 'Thu, 26 Dec 2019 11:33:37 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -82,7 +83,7 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
      'access-control-allow-origin': 'http://localhost:5000',
      'content-type': 'application/json; charset=utf-8',
      'content-length': '8',
-     date: 'Thu, 26 Dec 2019 11:07:19 GMT',
+     date: 'Thu, 26 Dec 2019 11:33:37 GMT',
      connection: 'close' },
   statusCode: 200,
   statusMessage: 'OK' }
@@ -94,9 +95,9 @@ When deploying to a production server, the `NODE_ENV` will be read and only appl
   [[/.documentary/section-breaks/0.svg]]
 </a></p>
 
-CORS options extend the original package's config by allowing to set multiple origins as an array.
+CORS options extend the session configuration from the <a href="https://github.com/idiocc/cors#type-corsconfig" title="Options for the program.">`@goa/cors`</a> package by allowing to set multiple origins as an array.
 
-__<a name="type-corsoptions">`CorsOptions`</a>__
+<strong><a name="type-corsoptions">`CorsOptions`</a> extends <a href="#type-_goacorsconfig" title="Options for the program."><code>_goa.CorsConfig</code></a></strong>
 <table>
  <thead><tr>
   <th>Name</th>
@@ -128,24 +129,7 @@ __<a name="type-corsoptions">`CorsOptions`</a>__
    Use this middleware for every request.
   </td>
  </tr>
- <tr>
-  <td rowSpan="3" align="center">config</td>
-  <td><em><a href="#type-_goacorsconfig" title="Options for the program.">!_goa.CorsConfig</a></em></td>
-  <td rowSpan="3">-</td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   The CORS configuration.
-  </td>
- </tr>
 </table>
-
-<p align="center"><a href="#table-of-contents">
-  [[/.documentary/section-breaks/1.svg]]
-</a></p>
-
-Session configuration is from the <a href="https://github.com/idiocc/cors#type-corsconfig" title="Options for the program.">`@goa/cors`</a> package.
 
 <strong><a name="type-_goacorsconfig">`_goa.CorsConfig`</a></strong>: Options for the program.
 <table>
