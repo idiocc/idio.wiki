@@ -211,8 +211,8 @@ __<a name="type-staticconfig">`StaticConfig`</a>__: The configuration for servin
  </tr>
  <tr>
   <td rowSpan="3" align="center">extensions</td>
-  <td><em>boolean</em></td>
-  <td rowSpan="3"><code>false</code></td>
+  <td><em>!Array&lt;string&gt;</em></td>
+  <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
  <tr>
