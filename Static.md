@@ -1,15 +1,89 @@
-The static middleware can serve static files.
-
-<img src="https://raw.github.com/idiocc/core/master/images/static.svg?sanitize=true" align="left" height="100">
+<img src="https://raw.github.com/idiocc/core/master/images/static.svg?sanitize=true" align="left" height="100"> Static middleware can serve files from the filesystem. It will set the correct `content-length` header based on the size of the file, as well as the `content-type` header according to the extension of the file being served.
 
 <a name="table-of-contents"></a>
 
-* [`StaticOptions`](#type-staticoptions)
-* [`KoaStaticConfig`](#type-koastaticconfig)
-- [`SetHeaders(res: !http.ServerResponse, path: string, stats: !fs.Stats): void`](#setheadersres-httpserverresponsepath-stringstats-fsstats-void)
 - [Example](#example)
+- [`StaticOptions`](#type-staticoptions)
+- [`StaticConfig`](#type-staticconfig)
+- [`SetHeaders(res: !http.ServerResponse, path: string, stats: !fs.Stats): void`](#setheadersres-httpserverresponsepath-stringstats-fsstats-void)
 
-__<a name="type-staticoptions">`StaticOptions`</a>__: The top-level options when setting up the static middleware.
+## Example
+
+The `static` options slot accepts either a single, or multiple configuration items, which additionally can be mounted at certain path. The behaviour of serving files is to find the requested file in the root directory, and return its stream. With mount, the path will be served from the mount URL (must start with `/`), e.g., `example/t.dat` _->_`mount/t.dat` when `root` is `example` and `mount` is `/mount`.
+
+<table>
+<tr><th><a href="example/static0.js">Source</a></th><th>Output</th>
+</tr><tr>
+<td>
+
+```js
+const { url, app } = await idio({
+  static: [{
+    root: 'example', use: true,
+  }, {
+    root: 'wiki', use: true,
+    mount: '/mount',
+  }, {
+    root: ['src', 'test'], use: true,
+    mount: '/_',
+  }],
+}, { port: null })
+```
+</td>
+<td>
+
+```html
+<!-- http://localhost:56418/app.css -->
+body {
+  font-size: larger;
+} 
+
+<!-- http://localhost:56418/mount/em.svg -->
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="26px" height="31px"
+  viewBox="0 0 26 31" version="1.1">
+</svg> 
+
+<!-- http://localhost:56418/_/fixture/test.txt -->
+a test file
+```
+</td></tr>
+<tr>
+<td colspan="2">
+
+<details>
+<summary>Show Response Headers</summary>
+
+```http
+Content-Length: 29
+Last-Modified: Thu, 18 Jul 2019 14:34:31 GMT
+Cache-Control: max-age=0
+Content-Type: text/css; charset=utf-8
+Date: Sat, 28 Dec 2019 18:21:18 GMT
+Connection: close
+
+Content-Length: 114
+Last-Modified: Sat, 28 Dec 2019 18:07:31 GMT
+Cache-Control: max-age=0
+Content-Type: image/svg+xml
+Date: Sat, 28 Dec 2019 18:21:18 GMT
+Connection: close
+
+Content-Length: 12
+Last-Modified: Sun, 12 May 2019 15:06:56 GMT
+Cache-Control: max-age=0
+Content-Type: text/plain; charset=utf-8
+Date: Sat, 28 Dec 2019 18:21:18 GMT
+Connection: close
+```
+</details>
+</td>
+</tr>
+</table>
+
+Static options extend the static configuration used for `koa-send`.
+
+__<a name="type-staticoptions">`StaticOptions`</a> extends <a href="#type-staticconfig" title="The configuration for serving static files.">`StaticConfig`</a>__: Top-level options when setting up static middleware.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -49,31 +123,9 @@ __<a name="type-staticoptions">`StaticOptions`</a>__: The top-level options when
    Path from which to serve files.
   </td>
  </tr>
- <tr>
-  <td rowSpan="3" align="center">maxage</td>
-  <td><em>number</em></td>
-  <td rowSpan="3"><code>0</code></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   How long to cache files for.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center">config</td>
-  <td><em><a href="https://github.com/koajs/session/#example" title="The configuration that is passed to koa-session.">KoaStaticConfig</a></em></td>
-  <td rowSpan="3">-</td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   <code>koa-static</code> configuration.
-  </td>
- </tr>
 </table>
 
-[](https://github.com/koajs/session/#example) __<a name="type-koastaticconfig">`KoaStaticConfig`</a>__: The configuration that is passed to koa-session.
+__<a name="type-staticconfig">`StaticConfig`</a>__: The configuration for serving static files.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -110,7 +162,7 @@ __<a name="type-staticoptions">`StaticOptions`</a>__: The top-level options when
  <tr></tr>
  <tr>
   <td>
-   Default file name. Pass <code>false</code> to not have default name.
+   Default file name when serving directories. Pass <code>false</code> to not have default name.
   </td>
  </tr>
  <tr>
@@ -176,72 +228,3 @@ The function which allows to set the headers prior to sending the response.
  - <kbd><strong>res*</strong></kbd> <em><code><a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event."><img src=".documentary/type-icons/node.png" alt="Node.JS Docs">!http.ServerResponse</a></code></em>: The server response object.
  - <kbd><strong>path*</strong></kbd> <em>`string`</em>: The path.
  - <kbd><strong>stats*</strong></kbd> <em><code>[!fs.Stats](https://nodejs.org/api/fs.html#fs_class_fs_stats)</code></em>: The stats object.
-
-## Example
-
-The `static` options slot accepts either a single, or multiple configuration items, which additionally can be mounted at certain path. The behaviour of serving files is to find the requested file in the root directory, and return its stream. With mount, the path will be prepended with the mount (must start with `/`), e.g., `example/t.dat` _->_`mount/t.dat` when `root` is `example` and `mount` is `mount`.
-
-<table>
-<tr><th><a href="example/index.js">Source</a></th><th>Output</th>
-</tr><tr>
-<td>
-
-```js
-const { url, app } = await idio({
-  static: [{
-    root: 'example', use: true,
-  }, {
-    root: 'd', use: true,
-    mount: '/mount',
-  }, {
-    root: ['src', 'test'], use: true,
-    mount: '/_',
-  }],
-}, { port: null })
-```
-</td>
-<td>
-
-```html
-<!-- http://localhost:61342/app.css -->
-body {
-  font-size: larger;
-} 
-
-<!-- http://localhost:61342/mount/em.svg -->
-Not Found 
-
-<!-- http://localhost:61342/_/fixture/test.txt -->
-a test file
-```
-</td></tr>
-<tr>
-<td colspan="2">
-
-<details>
-<summary>Show Response Headers</summary>
-
-```http
-Content-Length: 29
-Last-Modified: Thu, 18 Jul 2019 14:34:31 GMT
-Cache-Control: max-age=0
-Content-Type: text/css; charset=utf-8
-Date: Wed, 25 Dec 2019 08:30:24 GMT
-Connection: close
-
-Content-Type: text/plain; charset=utf-8
-Content-Length: 9
-Date: Wed, 25 Dec 2019 08:30:24 GMT
-Connection: close
-
-Content-Length: 12
-Last-Modified: Sun, 12 May 2019 15:06:56 GMT
-Cache-Control: max-age=0
-Content-Type: text/plain; charset=utf-8
-Date: Wed, 25 Dec 2019 08:30:24 GMT
-Connection: close
-```
-</details>
-</td>
-</tr>
-</table>

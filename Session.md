@@ -56,21 +56,21 @@ router.get('/info', (ctx) => {
 # GET /signin
 > You've signed in.
 [ { name: 'example:sess',
-    value: 'eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1Nzc0NDY0MTY3NDksIl9tYXhBZ2UiOjg2NDAwMDAwfQ==',
+    value: 'eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1Nzc2NDM2Nzg4MDQsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==',
     path: '/',
-    expires: 'Fri, 27 Dec 2019 11:33:36 GMT',
+    expires: 'Sun, 29 Dec 2019 18:21:18 GMT',
     httponly: true },
   { name: 'example:sess.sig',
-    value: 'ww9rrRI663jr6tDZlmLdFDXuQIU',
+    value: '0u4bAtRPRoRrMUaj-wSwZ0mCI9g',
     path: '/',
-    expires: 'Fri, 27 Dec 2019 11:33:36 GMT',
+    expires: 'Sun, 29 Dec 2019 18:21:18 GMT',
     httponly: true } ]
 
 # GET /member
 > You are: User 
 
 # GET /info
-# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1Nzc0NDY0MTY3NDksIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1Nzc2NDM2Nzg4MDQsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
 > You are not user.
 ```
 
