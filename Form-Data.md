@@ -7,27 +7,67 @@ File uploads on the internet are usually performed by attaching files to a form,
   [[/.documentary/section-breaks/0.svg]]
 </a></p>
 
-_Form Data_ options currently don't support any options. The instance of _FormData_ must be accessed via the `middleware` return property.
+The options extend the configuration as shortcuts for _FormData_ instance methods, such as `.any .array .none .fields .single`. If none of them are set, the created instance of _FormData_ will be accessed via the `middleware` return property. When any of the shortcuts options were specified, the middleware function will be returned instead.
 
-__<a name="type-formdataoptions">`FormDataOptions`</a>__: Options for Form Data (and file uploads) streams handling.
+<strong><a name="type-formdataoptions">`FormDataOptions`</a> extends <a href="#type-_multipartformdataconfig" title="The configuration for the instance."><code>_multipart.FormDataConfig</code></a></strong>: Options for Form Data (and file uploads) streams handling.
 <table>
  <thead><tr>
   <th>Name</th>
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center">config</td>
-  <td><em><a href="#type-_multipartformdataconfig" title="The configuration for the instance.">_multipart.FormDataConfig</a></em></td>
+  <td rowSpan="3" align="center">any</td>
+  <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   The configuration object configuration.
+   Create middleware function for any type of upload.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">array</td>
+  <td><em>{ name: string, maxFiles: number }</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Accept multiple files given the field name and the maximum number of uploaded files.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">fields</td>
+  <td><em>!Array&lt;<a href="https://github.com/idiocc/multer#type-formdatafield" title="The item to use in the `.fields` method.">_multipart.FormDataField</a>&gt;</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Accept uploads according to the configuration.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">none</td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Don't accept any file uploads.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">single</td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Accept a single file at the given fieldname.
   </td>
  </tr>
 </table>
 
-The actual middleware functions can be generated using `.any`, `.single`, _etc_ methods on the instance.
+Without options, middleware functions can be generated using `.any`, `.single`, _etc_ methods on the instance.
 
 <strong><a name="type-_multipartformdata">`_multipart.FormData`</a></strong>: An instance to create middleware.
 <table>
@@ -57,7 +97,7 @@ The actual middleware functions can be generated using `.any`, `.single`, _etc_ 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>array</ins></td>
-  <td><em>(name: string, maxFiles: string) => <a href="https://github.com/idiocc/goa/wiki/Application#middlewarectx-contextnext-function-promisevoid" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a></em></td>
+  <td><em>(name: string, maxFiles: number) => <a href="https://github.com/idiocc/goa/wiki/Application#middlewarectx-contextnext-function-promisevoid" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -171,7 +211,7 @@ The configuration is from the <a href="https://github.com/idiocc/multer#type-for
   [[/.documentary/section-breaks/2.svg]]
 </a></p>
 
-If files, or file, were extracted from the request, they will be assigned to `ctx` on `.file` or `.files` property. The type of this variable depends on the way the middleware was setup (`.fields`/`.files`/`.file`).
+If files, or file, were extracted from the request, they will be assigned to `ctx` on `.file` or `.files` property by _Idio_ (the middleware will also assign `ctx.request.file[s]`). The type of this variable depends on the way the middleware was setup (`.fields`/`.array`/`.file` _etc_).
 
 <strong><a name="type-_multipartformdatafile">`_multipart.FormDataFile`</a></strong>: The information about each file.
 <table>
@@ -282,3 +322,11 @@ If files, or file, were extracted from the request, they will be assigned to `ct
 </table>
 
 The request object on the context will also be assigned the `.body` property with parsed key-value pairs.
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/3.svg]]
+</a></p>
+
+## Storage
+
+To enable storage on the hard drive, pass the `dest` property, otherwise files will be saved in memory, and their contents accessed via **buffer** property: `ctx.file.buffer`.
