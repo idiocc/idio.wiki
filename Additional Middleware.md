@@ -34,11 +34,40 @@ app.use(router.routes())
 ```
 
 __<a name="type-githuboptions">`GitHubOptions`</a> extends GithubOAuthConfig__: Options for GitHub OAuth.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center"><strong>paths*</strong></td>
+  <td><em>!Object&lt;string, ?string&gt;</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
 
-
-|  Name   |       Type       |                                                   Description                                                   |
-| ------- | ---------------- | --------------------------------------------------------------------------------------------------------------- |
-| session | <em>boolean</em> | `PRIVATE` do not set this property! You'll need to configure `session` above `github` in the middleware config. |
+Instead of passing one path, multiple paths with different scopes could also be specified, e.g.,
+```
+paths: {
+  '/github': null,
+  '/github-email': 'user:email',
+},
+```
+In this case, giving `redirectPath` is required as it will have to be the same one because _GitHub_ only allows one redirect path per `client_id`.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">session</td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   <code>PRIVATE</code> do not set this property! You'll need to configure <code>session</code> above <code>github</code> in the middleware config.
+  </td>
+ </tr>
+</table>
 
 GitHub middleware allows to authorise users with GitHub OAuth protocol. You need to make sure that the session middleware is setup first (even without `use: true` property) so that the security code can be set in cookies to prevent man-in-the-middle attack.
 
@@ -48,37 +77,39 @@ A number of GitHub middleware can be installed, if an array is passed. This is u
 
 ```js
 const { CLIENT_ID: client_id, CLIENT_SECRET: client_secret } = process.env
-async function finish(ctx, token, scope, user) {
-  ctx.session.user = user
-  ctx.session.token = token
-  await ctx.session.manuallyCommit()
-  ctx.redirect('/example')
-}
+
 const { url, app, middleware: { session }, router } = await idio({
   session: {
     keys: ['example-key'],
   },
-  github: [{ // no scope auth
+  github: {
     client_id,
     client_secret,
-    path: '/github',
-    finish,
-  }, { // email auth
-    scope: 'user:email',
-    client_id,
-    client_secret,
-    path: '/github-email',
-    redirectPath: `/github/redirect`, // reuse prev one
-    finish,
-  }],
-})
-router.get('/example', session, (ctx) => {
-  const { user = {} } = ctx.session
-  ctx.body = JSON.stringify(user, null, 2)
+    paths: {
+      '/github': null, // no scope
+      '/github-email': 'user:email',
+    },
+    redirectPath: '/github/redirect',
+    async finish(ctx, token, scope, user) {
+      // don't save whole user as cookie will be massive
+      ctx.session.login = user.login
+      ctx.session.token = token
+      ctx.session.emails = user.emails
+      await ctx.session.manuallyCommit()
+      ctx.redirect('/')
+    },
+  },
+}, { port: 5010 })
+router.get('/', session, (ctx) => {
+  const { login } = ctx.session
+  ctx.type = 'html'
+  if (login) ctx.body = `Hello, ${login}.
+  <a href="/signout">Sign out</a>`
+  else ctx.body = `<a href="/github">Sign in</a>`
 })
 router.get('/signout', session, (ctx) => {
   ctx.session = null
-  ctx.redirect('/example')
+  ctx.redirect('/')
 })
 app.use(router.routes())
 ```
@@ -86,11 +117,11 @@ app.use(router.routes())
 ```js
 [+] CLIENT_ID [+] CLIENT_SECRET 
 { 'set-cookie': 
-   [ 'koa:sess=eyJnaXRoaWItc3RhdGUiOjY0MywiX2V4cGlyZSI6MTU3OTc5NTcwMzk1OSwiX21heEFnZSI6ODY0MDAwMDB9; path=/; expires=Thu, 23 Jan 2020 16:08:23 GMT; httponly',
-     'koa:sess.sig=YZJ4bBNG9EbivmegPPfLA9AATKQ; path=/; expires=Thu, 23 Jan 2020 16:08:23 GMT; httponly' ],
-  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5000%2Fgithub%2Fredirect&state=643&scope=user%3Aemail',
+   [ 'koa:sess=eyJnaXRoaWItc3RhdGUiOjMwMzQsIl9leHBpcmUiOjE1Nzk4Njk4NDMxMTQsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 24 Jan 2020 12:44:03 GMT; httponly',
+     'koa:sess.sig=gEBIDbANy2rse2xTHamPS1Ig7dQ; path=/; expires=Fri, 24 Jan 2020 12:44:03 GMT; httponly' ],
+  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=3034&scope=user%3Aemail',
   'content-type': 'text/html; charset=utf-8',
-  'content-length': '389',
-  date: 'Wed, 22 Jan 2020 16:08:23 GMT',
+  'content-length': '391',
+  date: 'Thu, 23 Jan 2020 12:44:02 GMT',
   connection: 'close' }
 ```

@@ -118,7 +118,43 @@ const { url, app } = await idio({
 ```
 
 ```jsx
+// GET /example/wiki/frontend/index
+import { h } from '/node_modules/preact/dist/preact.mjs'
+import { render, Component } from '/node_modules/preact/dist/preact.mjs'
+import './style.css'
 
+class Example extends Component {
+  render() {
+    return (h('div',{className:"example"},
+      `Idio Web Server.`
+    ))
+  }
+}
+
+render(Example, document.body)
+
+// GET /example/wiki/frontend
+/*
+ * status: 302,
+ * location: /example/wiki/frontend/index.jsx 
+ */
+
+// GET /example/wiki/frontend/style.css
+function __$styleInject(css = '') {
+  const head = document.head
+  const style = document.createElement('style')
+  style.type = 'text/css'
+  if (style.styleSheet){
+    style.styleSheet.cssText = css
+  } else {
+    style.appendChild(document.createTextNode(css))
+  }
+  head.appendChild(style)
+}
+const style = `body {
+  font-size: large;
+}`
+__$styleInject(style)
 ```
 
 ### Mounting
