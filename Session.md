@@ -55,22 +55,28 @@ router.get('/info', (ctx) => {
 ```c
 # GET /signin
 > You've signed in.
-[ { name: 'example:sess',
-    value: 'eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1Nzk4Njk4NDQwMjIsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==',
+[
+  {
+    name: 'example:sess',
+    value: 'eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1ODI4OTU5OTU4MDMsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==',
     path: '/',
-    expires: 'Fri, 24 Jan 2020 12:44:04 GMT',
-    httponly: true },
-  { name: 'example:sess.sig',
-    value: 'q7ii6aQNjxGXTseI3EoMfGt7o4E',
+    expires: 'Fri, 28 Feb 2020 13:19:55 GMT',
+    httponly: true
+  },
+  {
+    name: 'example:sess.sig',
+    value: 'bfKML-HV-6zdBX6P48smu92Cr0M',
     path: '/',
-    expires: 'Fri, 24 Jan 2020 12:44:04 GMT',
-    httponly: true } ]
+    expires: 'Fri, 28 Feb 2020 13:19:55 GMT',
+    httponly: true
+  }
+]
 
 # GET /member
 > You are: User 
 
 # GET /info
-# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1Nzk4Njk4NDQwMjIsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1ODI4OTU5OTU4MDMsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
 > You are not user.
 ```
 

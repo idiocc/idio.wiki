@@ -311,7 +311,7 @@ If files, or file, were extracted from the request, they will be assigned to `ct
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>stream*</strong></td>
-  <td><em><a href="https://nodejs.org/api/stream.html#stream_readable_streams" title="A stream that pushes data when it becomes available.">stream.Readable</a></em></td>
+  <td><em><a href="https://nodejs.org/api/stream.html#stream_readable_streams" title="A stream that pushes data when it becomes available."><img src=".documentary/type-icons/node-even.png" alt="Node.JS Docs">stream.Readable</a></em></td>
  </tr>
  <tr></tr>
  <tr>

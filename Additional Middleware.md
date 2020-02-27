@@ -33,6 +33,118 @@ router.post('/test', middleware.form, middleware.csrfCheck, (ctx) => {
 app.use(router.routes())
 ```
 
+__<a name="type-jsonerrorsoptions">`JSONErrorsOptions`</a>__: Options for serving errors via JSON.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+  <th>Default</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center">use</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>false</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Use this middleware for every request.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">exposeStack</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>false</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Whether to add the <code>stack</code> property to the returned object. Don't set to true unless on development environment.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">logClientErrors</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>true</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Whether to print client errors.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">clearIdio</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>true</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Removes <code>@idio/idio</code> lines from the error stack.
+  </td>
+ </tr>
+</table>
+
+This middleware will catch errors that happen during processing of requests, and serve it as a JSON object, with `error` and `stack` properties (when stack is explicitly exposed via the options).
+
+There are 2 ways to throw client errors: either with `ctx.throw(4xx, 'client error')`, or by simply adding a `!` before an error message. The response is always served with status code 200, but the error is contained in the response object.
+
+```js
+const { url, app, middleware: { jsonErrors: [
+  jsonErrors, jsonErrorsWithStack,
+] }, router } = await idio({
+  jsonErrors: [
+    {},
+    { exposeStack: true },
+  ],
+}, { port: 5011 })
+
+const api = new Router()
+const dev = new Router()
+;[api, dev].forEach((r) => {
+  r.get('/client1', () => {
+    throw new Error('!Client Error')
+  })
+    .get('/client2', (ctx) => {
+      ctx.throw(400, 'Incorrect data')
+    })
+    .get('/server', (ctx) => {
+      ctx.throw(500, 'Not enough permissions')
+    })
+})
+router.use('/api', jsonErrors, api.routes())
+router.use('/dev', jsonErrorsWithStack, dev.routes())
+app.use(router.routes())
+```
+
+```js
+// GET /api/client1
+!Client Error
+{ error: 'Client Error' }
+// GET /api/client2
+!Incorrect data
+{ error: 'Incorrect data' }
+// GET /api/server
+{ error: 'internal server error' }
+// GET /dev/client1
+!Client Error
+{
+  error: 'Client Error',
+  stack: 'Error: !Client Error\n' +
+    '    at /Users/zavr/idiocc/idio/example/json-errors/index.js:27:15\n' +
+    '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5402:18\n' +
+    '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:3211:13\n' +
+    '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5402:18\n' +
+    '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:51:12\n' +
+    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5406:19)'
+}
+```
+
 __<a name="type-githuboptions">`GitHubOptions`</a> extends GithubOAuthConfig__: Options for GitHub OAuth.
 <table>
  <thead><tr>
@@ -69,7 +181,7 @@ In this case, giving `redirectPath` is required as it will have to be the same o
  </tr>
 </table>
 
-GitHub middleware allows to authorise users with GitHub OAuth protocol. You need to make sure that the session middleware is setup first (even without `use: true` property) so that the security code can be set in cookies to prevent man-in-the-middle attack.
+GitHub middleware allows to authorise users with GitHub OAuth protocol. You need to make sure that the session middleware is setup first (even without `use: true` property) so that the security code can be set in cookies to prevent the man-in-the-middle attack vector.
 
 The middleware will be installed on the app automatically, without having to set up routes for it.
 
@@ -116,12 +228,15 @@ app.use(router.routes())
 
 ```js
 [+] CLIENT_ID [+] CLIENT_SECRET 
-{ 'set-cookie': 
-   [ 'koa:sess=eyJnaXRoaWItc3RhdGUiOjMwMzQsIl9leHBpcmUiOjE1Nzk4Njk4NDMxMTQsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 24 Jan 2020 12:44:03 GMT; httponly',
-     'koa:sess.sig=gEBIDbANy2rse2xTHamPS1Ig7dQ; path=/; expires=Fri, 24 Jan 2020 12:44:03 GMT; httponly' ],
-  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=3034&scope=user%3Aemail',
+{
+  'set-cookie': [
+    'koa:sess=eyJnaXRoaWItc3RhdGUiOjI3NjMsIl9leHBpcmUiOjE1ODI4OTU5OTc5NjMsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 28 Feb 2020 13:19:57 GMT; httponly',
+    'koa:sess.sig=dxzgrbODY-iE0_3GkN0MtPI-m1U; path=/; expires=Fri, 28 Feb 2020 13:19:57 GMT; httponly'
+  ],
+  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=2763&scope=user%3Aemail',
   'content-type': 'text/html; charset=utf-8',
   'content-length': '391',
-  date: 'Thu, 23 Jan 2020 12:44:02 GMT',
-  connection: 'close' }
+  date: 'Thu, 27 Feb 2020 13:19:57 GMT',
+  connection: 'close'
+}
 ```

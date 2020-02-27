@@ -40,53 +40,65 @@ On a localhost, the middleware receives `null` as the origin property, so that r
 
 ```js
 // GET /api/user FROM http://insecure.com
-{ body: { id: 3 },
-  headers: 
-   { vary: 'Origin',
-     'access-control-allow-origin': 'http://insecure.com',
-     'content-type': 'application/json; charset=utf-8',
-     'content-length': '8',
-     date: 'Thu, 23 Jan 2020 12:44:04 GMT',
-     connection: 'close' },
+{
+  body: { id: 3 },
+  headers: {
+    vary: 'Origin',
+    'access-control-allow-origin': 'http://insecure.com',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '8',
+    date: 'Thu, 27 Feb 2020 13:19:56 GMT',
+    connection: 'close'
+  },
   statusCode: 200,
-  statusMessage: 'OK' }
+  statusMessage: 'OK'
+}
 // GET /api/user FROM http://localhost:5000
-{ body: { id: 3 },
-  headers: 
-   { vary: 'Origin',
-     'access-control-allow-origin': 'http://localhost:5000',
-     'content-type': 'application/json; charset=utf-8',
-     'content-length': '8',
-     date: 'Thu, 23 Jan 2020 12:44:04 GMT',
-     connection: 'close' },
+{
+  body: { id: 3 },
+  headers: {
+    vary: 'Origin',
+    'access-control-allow-origin': 'http://localhost:5000',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '8',
+    date: 'Thu, 27 Feb 2020 13:19:56 GMT',
+    connection: 'close'
+  },
   statusCode: 200,
-  statusMessage: 'OK' }
+  statusMessage: 'OK'
+}
 ```
 
 When deploying to a production server, the `NODE_ENV` will be read and only applicable hosts are applied. The server still returns data, but because the `Access-Control-Allow-Origin` header is missing, the browser will not process the response. The header is missing because an array is set as possible origins, if it was set to a string, it will set such header to the value passed in options, and the browser will be responsible to see if origins match. There's no difference security-wise.
 
 ```js
 // GET /api/user FROM http://insecure.com
-{ body: { id: 3 },
-  headers: 
-   { vary: 'Origin',
-     'content-type': 'application/json; charset=utf-8',
-     'content-length': '8',
-     date: 'Thu, 23 Jan 2020 12:44:04 GMT',
-     connection: 'close' },
+{
+  body: { id: 3 },
+  headers: {
+    vary: 'Origin',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '8',
+    date: 'Thu, 27 Feb 2020 13:19:56 GMT',
+    connection: 'close'
+  },
   statusCode: 200,
-  statusMessage: 'OK' }
+  statusMessage: 'OK'
+}
 // GET /api/user FROM http://localhost:5000
-{ body: { id: 3 },
-  headers: 
-   { vary: 'Origin',
-     'access-control-allow-origin': 'http://localhost:5000',
-     'content-type': 'application/json; charset=utf-8',
-     'content-length': '8',
-     date: 'Thu, 23 Jan 2020 12:44:04 GMT',
-     connection: 'close' },
+{
+  body: { id: 3 },
+  headers: {
+    vary: 'Origin',
+    'access-control-allow-origin': 'http://localhost:5000',
+    'content-type': 'application/json; charset=utf-8',
+    'content-length': '8',
+    date: 'Thu, 27 Feb 2020 13:19:56 GMT',
+    connection: 'close'
+  },
   statusCode: 200,
-  statusMessage: 'OK' }
+  statusMessage: 'OK'
+}
 ```
 
 > ^ The `access-control-allow-origin` is missing for the requests from _http://insecure.com_ and the browser won't process the response.

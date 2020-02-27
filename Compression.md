@@ -45,19 +45,23 @@ router.get('/raw/:filename', (ctx) => {
 
 ```js
 // GET /file/session.js
-{ vary: 'Accept-Encoding',
+{
+  vary: 'Accept-Encoding',
   'content-type': 'application/javascript; charset=utf-8',
   'content-encoding': 'gzip',
-  date: 'Thu, 23 Jan 2020 12:44:03 GMT',
+  date: 'Thu, 27 Feb 2020 13:19:55 GMT',
   connection: 'close',
-  'transfer-encoding': 'chunked' }
+  'transfer-encoding': 'chunked'
+}
 
 // GET /raw/session.js
-{ vary: 'Accept-Encoding',
+{
+  vary: 'Accept-Encoding',
   'content-type': 'application/octet-stream',
   'content-length': '1956',
-  date: 'Thu, 23 Jan 2020 12:44:04 GMT',
-  connection: 'close' }
+  date: 'Thu, 27 Feb 2020 13:19:56 GMT',
+  connection: 'close'
+}
 ```
 
 When requesting files larger than default threshold (`1024` bytes), the server will respond with `gzip` content-encoding header, if the client accepts it. After setting `ctx.compress` to `false` manually, the compression will be skipped for that particular route.
