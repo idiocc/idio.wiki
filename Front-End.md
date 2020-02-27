@@ -89,6 +89,28 @@ __<a name="type-frontendconfig">`FrontEndConfig`</a>__: Options for the middlewa
    Log to console when source files were patched.
   </td>
  </tr>
+ <tr>
+  <td rowSpan="3" align="center">jsxOptions</td>
+  <td><em><a href="https://github.com/a-la/jsx#type-config" title="Options for the program.">!_alaJsx.Config</a></em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Options for the transpiler.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">exportClasses</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>true</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   When serving CSS, also export class names.
+  </td>
+ </tr>
 </table>
 
 The middleware will assign the `etag` on the response which is equal to the date when the patched file changed. This means that the browser will cache the file without the middleware having to do the work again which is useful to speed up development by preserving memory.
@@ -140,21 +162,14 @@ render(Example, document.body)
  */
 
 // GET /example/wiki/frontend/style.css
-function __$styleInject(css = '') {
-  const head = document.head
-  const style = document.createElement('style')
-  style.type = 'text/css'
-  if (style.styleSheet){
-    style.styleSheet.cssText = css
-  } else {
-    style.appendChild(document.createTextNode(css))
-  }
-  head.appendChild(style)
-}
-const style = `body {
+(function Cc(a = "") {
+  const b = document.head, c = document.createElement("style");
+  c.type = "text/css";
+  c.styleSheet ? c.styleSheet.cssText = a : c.appendChild(document.createTextNode(a));
+  b.appendChild(c);
+})(`body {
   font-size: large;
-}`
-__$styleInject(style)
+}`)
 ```
 
 ### Mounting
