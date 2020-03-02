@@ -49,7 +49,7 @@ router.get('/raw/:filename', (ctx) => {
   vary: 'Accept-Encoding',
   'content-type': 'application/javascript; charset=utf-8',
   'content-encoding': 'gzip',
-  date: 'Mon, 02 Mar 2020 04:12:10 GMT',
+  date: 'Mon, 02 Mar 2020 20:17:57 GMT',
   connection: 'close',
   'transfer-encoding': 'chunked'
 }
@@ -59,7 +59,7 @@ router.get('/raw/:filename', (ctx) => {
   vary: 'Accept-Encoding',
   'content-type': 'application/octet-stream',
   'content-length': '1956',
-  date: 'Mon, 02 Mar 2020 04:12:10 GMT',
+  date: 'Mon, 02 Mar 2020 20:17:57 GMT',
   connection: 'close'
 }
 ```

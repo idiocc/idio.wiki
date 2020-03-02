@@ -138,14 +138,14 @@ app.use(router.routes())
   stack: 'Error: !Client Error\n' +
     '    at /Users/zavr/idiocc/idio/wiki/Additional Middleware/example/json-errors.js:27:15\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5594:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5599:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:3389:13\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:3394:13\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5594:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5599:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
     '    at /Users/zavr/idiocc/idio/compile/idio.js:51:12\n' +
-    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5598:19)'
+    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5603:19)'
 }
 ```
 
@@ -283,13 +283,13 @@ app.use(router.routes())
 [+] CLIENT_ID [+] CLIENT_SECRET 
 {
   'set-cookie': [
-    'koa:sess=eyJnaXRoaWItc3RhdGUiOjkyMTEsIl9leHBpcmUiOjE1ODMyMDg3MzcxNDgsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Tue, 03 Mar 2020 04:12:17 GMT; httponly',
-    'koa:sess.sig=SxWRIBGpwz0bPPyWJIkMSIIPri8; path=/; expires=Tue, 03 Mar 2020 04:12:17 GMT; httponly'
+    'koa:sess=eyJnaXRoaWItc3RhdGUiOjM3MDUsIl9leHBpcmUiOjE1ODMyNjY2ODIzNDgsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Tue, 03 Mar 2020 20:18:02 GMT; httponly',
+    'koa:sess.sig=MVUxP2oJM5_2kVcSZTEB7NRrnVc; path=/; expires=Tue, 03 Mar 2020 20:18:02 GMT; httponly'
   ],
-  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=9211&scope=user%3Aemail',
+  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=3705&scope=user%3Aemail',
   'content-type': 'text/html; charset=utf-8',
   'content-length': '391',
-  date: 'Mon, 02 Mar 2020 04:12:17 GMT',
+  date: 'Mon, 02 Mar 2020 20:18:02 GMT',
   connection: 'close'
 }
 ```

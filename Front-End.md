@@ -189,10 +189,10 @@ render(Example, document.body)
 
 // GET /wiki/Front-End/frontend/style.css
 (function vc(a = "") {
-  const b = document.head, c = document.createElement("style");
-  c.type = "text/css";
-  c.styleSheet ? c.styleSheet.cssText = a : c.appendChild(document.createTextNode(a));
-  b.appendChild(c);
+  let b;
+  window["wiki-Front-End-frontend-style"] ? (b = window["wiki-Front-End-frontend-style"], b.innerText = "") : (b = document.createElement("style"), b.id = "wiki-Front-End-frontend-style", document.head.appendChild(b));
+  b.type = "text/css";
+  b.styleSheet ? b.styleSheet.cssText = a : b.appendChild(document.createTextNode(a));
 })(`body {
   font-size: large;
 }
@@ -239,6 +239,8 @@ render(Example, document.body)
 ## Hot Reload
 
 The middleware supports native module reload, via a simple hack: we'll add a very short code at the bottom of each served file that will update exported bindings from that file. If a function is updated, it will be replaced, whereas if a class is updated, it's prototype will receive new properties.
+
+> You'll need `node-watch` dependency installed for this feature, as native Node watching is pretty buggy.
 
 ```js
 const { url, app } = await idio({
