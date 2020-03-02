@@ -16,10 +16,10 @@ Idio's based off Goa, but its middleware updates the context and application, so
 <strong><a name="type-request">`Request`</a> extends <a href="https://github.com/idiocc/goa/wiki/Request#type-request" title="The request object."><code>_goa.Request</code></a></strong>: The Goa request with additional properties.
 
 
-|      Name       |                                                    Type                                                    |                            Description                            | Initial |
-| --------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------- |
-| __constructor__ | <em>new () => <a href="#type-request" title="The Goa request with additional properties.">Request</a></em> | Constructor method.                                               | -       |
-| __body__        | <em>Object</em>                                                                                            | Parsed body of the request, extract using _Form Data_ middleware. | `null`  |
+|      Name       |                                                    Type                                                    |                                   Description                                    | Initial |
+| --------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------- |
+| __constructor__ | <em>new () => <a href="#type-request" title="The Goa request with additional properties.">Request</a></em> | Constructor method.                                                              | -       |
+| __body__        | <em>Object</em>                                                                                            | Parsed body of the request, extract using _Form Data_ or _JSON Body_ middleware. | `null`  |
 
 
 <strong><a name="type-context">`Context`</a> extends <a href="https://github.com/idiocc/goa/wiki/Context#type-context" title="The context object for each request."><code>_goa.Context</code></a></strong>: The extension to the standard Goa context with properties set by middleware.

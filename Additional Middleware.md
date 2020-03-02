@@ -136,21 +136,64 @@ app.use(router.routes())
 {
   error: 'Client Error',
   stack: 'Error: !Client Error\n' +
-    '    at /Users/zavr/idiocc/idio/example/json-errors/index.js:27:15\n' +
+    '    at /Users/zavr/idiocc/idio/wiki/Additional Middleware/example/json-errors.js:27:15\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5446:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5589:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:3255:13\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:3384:13\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5446:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5589:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
     '    at /Users/zavr/idiocc/idio/compile/idio.js:51:12\n' +
-    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5450:19)'
+    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5593:19)'
 }
 ```
 
 <p align="center"><a href="#table-of-contents">
   [[/.documentary/section-breaks/1.svg]]
+</a></p>
+
+__<a name="type-jsonbodyoptions">`JSONBodyOptions`</a>__: Options for json body parsing.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+  <th>Default</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center">use</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>false</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Use this middleware for every request.
+  </td>
+ </tr>
+</table>
+
+When an incoming request has the `application/json` content type, it will be collected into a buffer, parsed with _JSON.parse_, and saved into `ctx.request.body` for downstream middleware. If an error was encountered during parsing, the server will return status 400.
+
+```js
+const { url, app, middleware: { jsonBody }, router } = await idio({
+  jsonBody: { },
+}, { port: 5012 })
+router.post('/', jsonBody, (ctx) => {
+  ctx.body = ctx.request.body
+})
+app.use(router.routes())
+```
+
+```js
+// request: { hello: 'world' }
+200 { hello: 'world' }
+// request: { data
+400 Could not parse JSON.
+```
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/2.svg]]
 </a></p>
 
 
@@ -240,13 +283,16 @@ app.use(router.routes())
 [+] CLIENT_ID [+] CLIENT_SECRET 
 {
   'set-cookie': [
-    'koa:sess=eyJnaXRoaWItc3RhdGUiOjM3NTAsIl9leHBpcmUiOjE1ODI5MzIyOTY2NTcsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 28 Feb 2020 23:24:56 GMT; httponly',
-    'koa:sess.sig=M4AyPSPmtazuTQWbXKItuVegSvg; path=/; expires=Fri, 28 Feb 2020 23:24:56 GMT; httponly'
+    'koa:sess=eyJnaXRoaWItc3RhdGUiOjc2OTgsIl9leHBpcmUiOjE1ODMyMDI1MjUxMzcsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Tue, 03 Mar 2020 02:28:45 GMT; httponly',
+    'koa:sess.sig=FB_xuFqjemy8JowGA5tFOUMDt4g; path=/; expires=Tue, 03 Mar 2020 02:28:45 GMT; httponly'
   ],
-  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=3750&scope=user%3Aemail',
+  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=7698&scope=user%3Aemail',
   'content-type': 'text/html; charset=utf-8',
   'content-length': '391',
-  date: 'Thu, 27 Feb 2020 23:24:56 GMT',
+  date: 'Mon, 02 Mar 2020 02:28:45 GMT',
   connection: 'close'
 }
 ```
+
+
+

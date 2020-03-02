@@ -111,6 +111,17 @@ __<a name="type-frontendconfig">`FrontEndConfig`</a>__: Options for the middlewa
    When serving CSS, also export class names.
   </td>
  </tr>
+ <tr>
+  <td rowSpan="3" align="center">hotReload</td>
+  <td><em><a href="https://github.com/idiocc/frontend#type-hotreload" title="Options for hot reload (real-time automatic update of code in browser).">!HotReload</a></em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Enable hot reload for modules. Requires at least to implement <code>getServer</code> method so that WebSocket listener can be set up on the HTTP server.
+  </td>
+ </tr>
 </table>
 
 The middleware will assign the `etag` on the response which is equal to the date when the patched file changed. This means that the browser will cache the file without the middleware having to do the work again which is useful to speed up development by preserving memory.
@@ -162,7 +173,7 @@ render(Example, document.body)
  */
 
 // GET /example/wiki/frontend/style.css
-(function Cc(a = "") {
+(function vc(a = "") {
   const b = document.head, c = document.createElement("style");
   c.type = "text/css";
   c.styleSheet ? c.styleSheet.cssText = a : c.appendChild(document.createTextNode(a));
