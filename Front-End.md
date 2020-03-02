@@ -25,6 +25,17 @@ __<a name="type-frontendoptions">`FrontEndOptions`</a> extends <a href="#type-fr
    Use this middleware for every request.
   </td>
  </tr>
+ <tr>
+  <td rowSpan="3" align="center">hotReload</td>
+  <td><em>HotReloadOptions</em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Options to enable hot reload of exported functions and classes.
+  </td>
+ </tr>
 </table>
 
 __<a name="type-frontendconfig">`FrontEndConfig`</a>__: Options for the middleware.
@@ -143,7 +154,7 @@ const { url, app } = await idio({
   frontend: {
     use: true,
     directory: [
-      'example/wiki/frontend',
+      'wiki/Front-End/frontend',
       'example/frontend',
     ],
   },
@@ -151,28 +162,32 @@ const { url, app } = await idio({
 ```
 
 ```jsx
-// GET /example/wiki/frontend/index
+// GET /wiki/Front-End/frontend/Example
 import { h } from '/node_modules/preact/dist/preact.mjs'
-import { render, Component } from '/node_modules/preact/dist/preact.mjs'
-import './style.css'
+import { Component } from '/node_modules/preact/dist/preact.mjs'
+import { $Example } from './style.css'
 
-class Example extends Component {
+export default class Example extends Component {
   render() {
-    return (h('div',{className:"example"},
+    return (h('div',{className:$Example},
       `Idio Web Server.`
     ))
   }
 }
 
-render(Example, document.body)
+// GET /wiki/Front-End/frontend/index
+import { h } from '/node_modules/preact/dist/preact.mjs'
+import { render } from '/node_modules/preact/dist/preact.mjs'
+import Example from './Example'
 
-// GET /example/wiki/frontend
+render(Example, document.body)
+// GET /wiki/Front-End/frontend
 /*
  * status: 302,
- * location: /example/wiki/frontend/index.jsx 
+ * location: /wiki/Front-End/frontend/index.jsx 
  */
 
-// GET /example/wiki/frontend/style.css
+// GET /wiki/Front-End/frontend/style.css
 (function vc(a = "") {
   const b = document.head, c = document.createElement("style");
   c.type = "text/css";
@@ -180,8 +195,14 @@ render(Example, document.body)
   b.appendChild(c);
 })(`body {
   font-size: large;
+}
+.Example {
+  color: ghostwhite;
 }`)
+export const $Example = 'Example'
 ```
+
+Class names can be extracted from stylesheets also using `import` statements. Front End has very basic class detection name. This feature can be used together with _ÀLaMode_ when building package for publishing, and _Depack_ when creating deployable web bundles. The point of importing classes like that is that they can be renamed with _Closure Stylesheets_.
 
 ### Mounting
 
@@ -197,7 +218,7 @@ const { url, app } = await idio({
   frontend: {
     use: true,
     directory: 'frontend',
-    mount: 'example/wiki',
+    mount: 'wiki/Front-End',
   },
 }, { port: null })
 ```
@@ -205,16 +226,8 @@ const { url, app } = await idio({
 ```jsx
 // GET /frontend/index
 import { h } from '/../../node_modules/preact/dist/preact.mjs'
-import { render, Component } from '/../../node_modules/preact/dist/preact.mjs'
-import './style.css'
-
-class Example extends Component {
-  render() {
-    return (h('div',{className:"example"},
-      `Idio Web Server.`
-    ))
-  }
-}
+import { render } from '/../../node_modules/preact/dist/preact.mjs'
+import Example from './Example'
 
 render(Example, document.body)
 ```
@@ -223,19 +236,101 @@ render(Example, document.body)
   [[/.documentary/section-breaks/1.svg]]
 </a></p>
 
+## Hot Reload
+
+The middleware supports native module reload, via a simple hack: we'll add a very short code at the bottom of each served file that will update exported bindings from that file. If a function is updated, it will be replaced, whereas if a class is updated, it's prototype will receive new properties.
+
+```js
+const { url, app } = await idio({
+  async log(ctx, next) {
+    console.log('//', ctx.method, ctx.path)
+    await next()
+  },
+  frontend: {
+    use: true,
+    directory: 'wiki/Front-End/frontend',
+    hotReload: {}, // enable reload
+  },
+})
+```
+
+```jsx
+// GET /wiki/Front-End/frontend/Example
+import { h } from '/node_modules/preact/dist/preact.mjs'
+import { Component } from '/node_modules/preact/dist/preact.mjs'
+import { $Example } from './style.css'
+
+export default class Example extends Component {
+  render() {
+    return (h('div',{className:$Example},
+      `Idio Web Server.`
+    ))
+  }
+}
+
+/* IDIO HOT RELOAD */
+if (window.idioHotReload) {
+  let i = 0
+  idioHotReload('wiki/Front-End/frontend/Example.jsx', async () => {
+    i++
+    const module = await import(`./Example?ihr=${i}`)
+
+    return {
+      module,
+      classes: {
+        'default': Example,
+      },
+    }
+  })
+}
+```
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/2.svg]]
+</a></p>
+
 ## TODO & JSX Limitations
 
-1. Front-end development isn't fully efficient without reloading modules as they are updated, therefore the next version will include hot-module reload.
 1. We could also transpile `require` statements into `import`s so that the browser can serve them properly, without having to polyfill the `require` method.
-1. JSX does not support comments like that right now
+1. Comments are supported as long as `{}` and `<>` are balanced within them which is pretty normal if you're commenting blocks out.
     ```jsx
+    import { render }  from 'preact'
+    
+    const example = 'hello'
     render(<div>
       {/* hello world */}
+      {/* <span>Comment {example}</span> */}
     </div>)
+    ```
+    ```jsx
+    import { render }  from 'preact'
+    
+    const example = 'hello'
+    render(   h('div',{},
+      /* hello world */
+      /* <span>Comment {example}</span> */
+    ))
     ```
 1. No curly braces in components' attributes are allowed.
     ```jsx
     render(<div title="hello{world}"/>)
+    ```
+    ```jsx
+    /Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:194
+          throw Error("Could not detect prop name");
+          ^
+    
+    Error: Could not detect prop name
+        at /Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:194:13
+        at Array.reduce (<anonymous>)
+        at P (/Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:189:13)
+        at W (/Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:409:27)
+        at /Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:444:7
+        at Object.<anonymous> (/Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:446:3)
+        at Module._compile (internal/modules/cjs/loader.js:1158:30)
+        at Module._extensions..js (internal/modules/cjs/loader.js:1178:10)
+        at Object.h.<computed>.y._extensions.<computed> [as .js] (/Users/zavr/idiocc/idio/node_modules/alamode/compile/depack.js:51:7)
+        at Module.load (internal/modules/cjs/loader.js:1002:32)
     ```
 1. No `>` sign inside components is permitted. Use `&gt` or take comparisons outside JSX tag.
     ```jsx
@@ -243,10 +338,45 @@ render(Example, document.body)
     render(<div title="hello > world">
       {(length > 10) && <span>Next Page</span>}
     </div>)
-
+    ```
+    ```jsx
+    evalmachine.<anonymous>:3
+      ,(length > 10) && h('span',{},`Next Page`),
+                                     ^^^^
+    
+    SyntaxError: Unexpected identifier
+        at new Script (vm.js:88:7)
+        at E (/Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:84:5)
+        at W (/Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:402:11)
+        at W (/Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:416:10)
+        at /Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:444:7
+        at Object.<anonymous> (/Users/zavr/idiocc/idio/node_modules/@a-la/jsx/depack/jsx.js:446:3)
+        at Module._compile (internal/modules/cjs/loader.js:1158:30)
+        at Module._extensions..js (internal/modules/cjs/loader.js:1178:10)
+        at Object.h.<computed>.y._extensions.<computed> [as .js] (/Users/zavr/idiocc/idio/node_modules/alamode/compile/depack.js:51:7)
+        at Module.load (internal/modules/cjs/loader.js:1002:32)
+    ```
+    ```jsx
     // updated
     const hasNextPage = length > 10
     render(<div title="hello &gt; world">
       {hasNextPage && <span>Next Page</span>}
     </div>)
     ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
