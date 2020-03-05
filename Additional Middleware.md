@@ -138,14 +138,14 @@ app.use(router.routes())
   stack: 'Error: !Client Error\n' +
     '    at /Users/zavr/idiocc/idio/wiki/Additional Middleware/example/json-errors.js:27:15\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5599:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5640:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:3394:13\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:3453:13\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5599:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5640:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
     '    at /Users/zavr/idiocc/idio/compile/idio.js:51:12\n' +
-    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5603:19)'
+    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5644:19)'
 }
 ```
 
@@ -283,16 +283,179 @@ app.use(router.routes())
 [+] CLIENT_ID [+] CLIENT_SECRET 
 {
   'set-cookie': [
-    'koa:sess=eyJnaXRoaWItc3RhdGUiOjM3MDUsIl9leHBpcmUiOjE1ODMyNjY2ODIzNDgsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Tue, 03 Mar 2020 20:18:02 GMT; httponly',
-    'koa:sess.sig=MVUxP2oJM5_2kVcSZTEB7NRrnVc; path=/; expires=Tue, 03 Mar 2020 20:18:02 GMT; httponly'
+    'koa:sess=eyJnaXRoaWItc3RhdGUiOjU4NTksIl9leHBpcmUiOjE1ODM1MDAyMDkwNzAsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 06 Mar 2020 13:10:09 GMT; httponly',
+    'koa:sess.sig=V580zcN9GsZxZpdc4C6Ck674w_s; path=/; expires=Fri, 06 Mar 2020 13:10:09 GMT; httponly'
   ],
-  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=3705&scope=user%3Aemail',
+  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=5859&scope=user%3Aemail',
   'content-type': 'text/html; charset=utf-8',
   'content-length': '391',
-  date: 'Mon, 02 Mar 2020 20:18:02 GMT',
+  date: 'Thu, 05 Mar 2020 13:10:09 GMT',
   connection: 'close'
 }
 ```
+
+<p align="center"><a href="#table-of-contents">
+  [[/.documentary/section-breaks/3.svg]]
+</a></p>
+
+<strong><a name="type-logarithmoptions">`LogarithmOptions`</a> extends <a href="#type-_logarithmconfig" title="Options for the program."><code>_logarithm.Config</code></a></strong>: Options for logarithm.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+  <th>Default</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center">use</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>false</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Use this middleware for every request.
+  </td>
+ </tr>
+</table>
+
+<strong><a name="type-_logarithmconfig">`_logarithm.Config`</a></strong>: Options for the program.
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+  <th>Default</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center"><strong>app*</strong></td>
+  <td><em>string</em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The name of the website application.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>url*</strong></td>
+  <td><em>string</em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   ElasticSearch endpoint URL, e.g., <code>http://192.168.0.1:9200</code>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">timeout</td>
+  <td><em>number</em></td>
+  <td rowSpan="3"><code>5000</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Timeout for the connection after which an error is shown.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">pipeline</td>
+  <td><em>string</em></td>
+  <td rowSpan="3"><code>info</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The pipeline in ElasticSearch, for example to parse GeoIP info and User-Agent.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">index</td>
+  <td><em>string</em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The name of the index. Defaults to the app name if not specified.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">strategy</td>
+  <td colSpan="2"><em>(index: string, date: !Date) => string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   How to construct the index name. By default, monthly strategy is used: <code>${index}-${yyyy}.${mm}</code>.<br/>
+   <kbd><strong>index*</strong></kbd> <em><code>string</code></em>: The general name of the index.<br/>
+   <kbd><strong>date*</strong></kbd> <em><code>!Date</code></em>: The date of the request.
+  </td>
+ </tr>
+</table>
+
+Logarithm is a middleware to send hits information over to _ElasticSearch_ cluster. The data will include status, path and headers of the request. The default pipeline is assumed to be `info` (we set it up to include geo-ip and user-agent processors, see below), but can be disabled.
+
+You might also want to install [`logarithm`](https://github.com/artdecocode/logarithm) binary to perform various operations on _ElasticSearch_, such as setting up a pipeline for the middleware, creating snapshots and executing queries.
+
+```js
+const { url, app, router } = await idio({
+  logarithm: {
+    use: true,
+    app: 'example.app',
+    url: ELASTIC_URL,
+  },
+}, { port: 5013 })
+
+router.get('/', (ctx) => {
+  ctx.body = 'hello world'
+})
+router.post('/error', (ctx) => {
+  ctx.throw(400, 'Incorrect data.')
+})
+app.use(router.routes())
+```
+
+```js
+// GET /
+/* > ELASTIC SERVER */
+// > POST /example.app-2020.3/_doc
+{
+  app: 'example.app',
+  method: 'GET',
+  ip: '127.0.0.1',
+  path: '/',
+  headers: {
+    'user-agent': 'Mozilla/5.0 (Node.JS) @rqt/aqt/1.4.0',
+    'accept-encoding': 'gzip, deflate',
+    host: 'localhost:5013',
+    connection: 'close'
+  },
+  status: 200,
+  date: '2020-03-05T13:10:09.818Z'
+}
+// POST /error
+/* > ELASTIC SERVER */
+// > POST /example.app-2020.3/_doc
+{
+  app: 'example.app',
+  method: 'POST',
+  ip: '127.0.0.1',
+  path: '/error',
+  headers: {
+    'user-agent': 'Mozilla/5.0 (Node.JS) @rqt/aqt/1.4.0',
+    'content-type': 'application/json',
+    'content-length': '17',
+    'accept-encoding': 'gzip, deflate',
+    host: 'localhost:5013',
+    connection: 'close'
+  },
+  status: 400,
+  date: '2020-03-05T13:10:09.861Z'
+}
+```
+
+
 
 
 

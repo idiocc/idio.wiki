@@ -27,13 +27,13 @@ __<a name="type-frontendoptions">`FrontEndOptions`</a> extends <a href="#type-fr
  </tr>
  <tr>
   <td rowSpan="3" align="center">hotReload</td>
-  <td><em>HotReloadOptions</em></td>
+  <td><em>(boolean | HotReloadOptions)</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   Options to enable hot reload of exported functions and classes.
+   Options to enable hot reload of exported functions and classes. Can simply pass <code>true</code> to activate.
   </td>
  </tr>
 </table>
@@ -188,7 +188,7 @@ render(Example, document.body)
  */
 
 // GET /wiki/Front-End/frontend/style.css
-(function vc(a = "") {
+(function af(a = "") {
   let b;
   window["wiki-Front-End-frontend-style"] ? (b = window["wiki-Front-End-frontend-style"], b.innerText = "") : (b = document.createElement("style"), b.id = "wiki-Front-End-frontend-style", document.head.appendChild(b));
   b.type = "text/css";
