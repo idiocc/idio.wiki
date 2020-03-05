@@ -49,7 +49,7 @@ router.get('/raw/:filename', (ctx) => {
   vary: 'Accept-Encoding',
   'content-type': 'application/javascript; charset=utf-8',
   'content-encoding': 'gzip',
-  date: 'Thu, 05 Mar 2020 13:10:05 GMT',
+  date: 'Thu, 05 Mar 2020 13:27:01 GMT',
   connection: 'close',
   'transfer-encoding': 'chunked'
 }
@@ -59,7 +59,7 @@ router.get('/raw/:filename', (ctx) => {
   vary: 'Accept-Encoding',
   'content-type': 'application/octet-stream',
   'content-length': '1956',
-  date: 'Thu, 05 Mar 2020 13:10:05 GMT',
+  date: 'Thu, 05 Mar 2020 13:27:02 GMT',
   connection: 'close'
 }
 ```
@@ -141,3 +141,5 @@ idio({ compress: { flush: constants.Z_FULL_FLUSH } })
   </td>
  </tr>
 </table>
+
+Passing `true` is equivalent to `{ use: true }` minimal options set.

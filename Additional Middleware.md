@@ -90,7 +90,7 @@ __<a name="type-jsonerrorsoptions">`JSONErrorsOptions`</a>__: Options for servin
  </tr>
 </table>
 
-This middleware will catch errors that happen during processing of requests, and serve it as a JSON object, with `error` and `stack` properties (when stack is explicitly exposed via the options).
+This middleware will catch errors that happen during processing of requests, and serve it as a JSON object, with `error` and `stack` properties (when stack is explicitly exposed via the options). Passing `true` is equivalent to `{ use: true }` minimal options set.
 
 There are 2 ways to throw client errors: either with `ctx.throw(4xx, 'client error')`, or by simply adding a `!` before an error message. The response is always served with status code 200, but the error is contained in the response object.
 
@@ -138,14 +138,14 @@ app.use(router.routes())
   stack: 'Error: !Client Error\n' +
     '    at /Users/zavr/idiocc/idio/wiki/Additional Middleware/example/json-errors.js:27:15\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5640:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5641:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
     '    at /Users/zavr/idiocc/idio/compile/idio.js:3453:13\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5640:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5641:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
     '    at /Users/zavr/idiocc/idio/compile/idio.js:51:12\n' +
-    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5644:19)'
+    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5645:19)'
 }
 ```
 
@@ -173,7 +173,7 @@ __<a name="type-jsonbodyoptions">`JSONBodyOptions`</a>__: Options for json body 
  </tr>
 </table>
 
-When an incoming request has the `application/json` content type, it will be collected into a buffer, parsed with _JSON.parse_, and saved into `ctx.request.body` for downstream middleware. If an error was encountered during parsing, the server will return status 400.
+When an incoming request has the `application/json` content type, it will be collected into a buffer, parsed with _JSON.parse_, and saved into `ctx.request.body` for downstream middleware. If an error was encountered during parsing, the server will return status 400. Passing `true` is equivalent to `{ use: true }` minimal options set.
 
 ```js
 const { url, app, middleware: { jsonBody }, router } = await idio({
@@ -283,13 +283,13 @@ app.use(router.routes())
 [+] CLIENT_ID [+] CLIENT_SECRET 
 {
   'set-cookie': [
-    'koa:sess=eyJnaXRoaWItc3RhdGUiOjU4NTksIl9leHBpcmUiOjE1ODM1MDAyMDkwNzAsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 06 Mar 2020 13:10:09 GMT; httponly',
-    'koa:sess.sig=V580zcN9GsZxZpdc4C6Ck674w_s; path=/; expires=Fri, 06 Mar 2020 13:10:09 GMT; httponly'
+    'koa:sess=eyJnaXRoaWItc3RhdGUiOjI5NjYsIl9leHBpcmUiOjE1ODM1MDEyMjYyMDUsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 06 Mar 2020 13:27:06 GMT; httponly',
+    'koa:sess.sig=mWMJkhl0OnY20750lsq4hu1yOno; path=/; expires=Fri, 06 Mar 2020 13:27:06 GMT; httponly'
   ],
-  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=5859&scope=user%3Aemail',
+  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=2966&scope=user%3Aemail',
   'content-type': 'text/html; charset=utf-8',
   'content-length': '391',
-  date: 'Thu, 05 Mar 2020 13:10:09 GMT',
+  date: 'Thu, 05 Mar 2020 13:27:06 GMT',
   connection: 'close'
 }
 ```
@@ -432,7 +432,7 @@ app.use(router.routes())
     connection: 'close'
   },
   status: 200,
-  date: '2020-03-05T13:10:09.818Z'
+  date: '2020-03-05T13:27:06.964Z'
 }
 // POST /error
 /* > ELASTIC SERVER */
@@ -451,7 +451,7 @@ app.use(router.routes())
     connection: 'close'
   },
   status: 400,
-  date: '2020-03-05T13:10:09.861Z'
+  date: '2020-03-05T13:27:07.121Z'
 }
 ```
 

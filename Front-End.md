@@ -188,7 +188,7 @@ render(Example, document.body)
  */
 
 // GET /wiki/Front-End/frontend/style.css
-(function af(a = "") {
+(function Re(a = "") {
   let b;
   window["wiki-Front-End-frontend-style"] ? (b = window["wiki-Front-End-frontend-style"], b.innerText = "") : (b = document.createElement("style"), b.id = "wiki-Front-End-frontend-style", document.head.appendChild(b));
   b.type = "text/css";
