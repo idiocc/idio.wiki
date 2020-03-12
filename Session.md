@@ -58,16 +58,16 @@ router.get('/info', (ctx) => {
 [
   {
     name: 'example:sess',
-    value: 'eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1ODM1MDEyMjIwMzgsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==',
+    value: 'eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1ODQwODgzNDUzNzYsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==',
     path: '/',
-    expires: 'Fri, 06 Mar 2020 13:27:02 GMT',
+    expires: 'Fri, 13 Mar 2020 08:32:25 GMT',
     httponly: true
   },
   {
     name: 'example:sess.sig',
-    value: 'SuQtrf6gR9us4eVbnS4uAyfst0o',
+    value: '0XlnqfFpprFxYFzxuwG21cLFAeM',
     path: '/',
-    expires: 'Fri, 06 Mar 2020 13:27:02 GMT',
+    expires: 'Fri, 13 Mar 2020 08:32:25 GMT',
     httponly: true
   }
 ]
@@ -76,7 +76,7 @@ router.get('/info', (ctx) => {
 > You are: User 
 
 # GET /info
-# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1ODM1MDEyMjIwMzgsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
+# Cookie: eyJ1c2VyIjoiVXNlciIsIl9leHBpcmUiOjE1ODQwODgzNDUzNzYsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==
 > You are not user.
 ```
 

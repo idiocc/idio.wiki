@@ -138,14 +138,14 @@ app.use(router.routes())
   stack: 'Error: !Client Error\n' +
     '    at /Users/zavr/idiocc/idio/wiki/Additional Middleware/example/json-errors.js:27:15\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5641:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5661:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:3453:13\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:3473:13\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
-    '    at /Users/zavr/idiocc/idio/compile/idio.js:5641:18\n' +
+    '    at /Users/zavr/idiocc/idio/compile/idio.js:5661:18\n' +
     '    at d (/Users/zavr/idiocc/idio/compile/idio.js:45:32)\n' +
     '    at /Users/zavr/idiocc/idio/compile/idio.js:51:12\n' +
-    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5645:19)'
+    '    at a (/Users/zavr/idiocc/idio/compile/idio.js:5665:19)'
 }
 ```
 
@@ -283,13 +283,13 @@ app.use(router.routes())
 [+] CLIENT_ID [+] CLIENT_SECRET 
 {
   'set-cookie': [
-    'koa:sess=eyJnaXRoaWItc3RhdGUiOjI5NjYsIl9leHBpcmUiOjE1ODM1MDEyMjYyMDUsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 06 Mar 2020 13:27:06 GMT; httponly',
-    'koa:sess.sig=mWMJkhl0OnY20750lsq4hu1yOno; path=/; expires=Fri, 06 Mar 2020 13:27:06 GMT; httponly'
+    'koa:sess=eyJnaXRoaWItc3RhdGUiOjc5ODQsIl9leHBpcmUiOjE1ODQwODgzNDk0NTIsIl9tYXhBZ2UiOjg2NDAwMDAwfQ==; path=/; expires=Fri, 13 Mar 2020 08:32:29 GMT; httponly',
+    'koa:sess.sig=2pBYxj4VLaUyRoky4FmWi5vy8so; path=/; expires=Fri, 13 Mar 2020 08:32:29 GMT; httponly'
   ],
-  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=2966&scope=user%3Aemail',
+  location: 'https://www.github.com/login/oauth/authorize?client_id=f0a8762e7329780e85de&redirect_uri=http%3A%2F%2Flocalhost%3A5010%2Fgithub%2Fredirect&state=7984&scope=user%3Aemail',
   'content-type': 'text/html; charset=utf-8',
   'content-length': '391',
-  date: 'Thu, 05 Mar 2020 13:27:06 GMT',
+  date: 'Thu, 12 Mar 2020 08:32:29 GMT',
   connection: 'close'
 }
 ```
@@ -432,7 +432,7 @@ app.use(router.routes())
     connection: 'close'
   },
   status: 200,
-  date: '2020-03-05T13:27:06.964Z'
+  date: '2020-03-12T08:32:30.122Z'
 }
 // POST /error
 /* > ELASTIC SERVER */
@@ -451,7 +451,7 @@ app.use(router.routes())
     connection: 'close'
   },
   status: 400,
-  date: '2020-03-05T13:27:07.121Z'
+  date: '2020-03-12T08:32:30.172Z'
 }
 ```
 

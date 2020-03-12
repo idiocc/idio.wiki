@@ -240,7 +240,7 @@ render(Example, document.body)
 
 The middleware supports native module reload, via a simple hack: we'll add a very short code at the bottom of each served file that will update exported bindings from that file. If a function is updated, it will be replaced, whereas if a class is updated, it's prototype will receive new properties.
 
-> You'll need `node-watch` dependency installed for this feature, as native Node watching is pretty buggy.
+> It's recommended to install the `node-watch` dependency for this feature, as native Node watching is pretty buggy and some IDEs fire update events twice..
 
 ```js
 const { url, app } = await idio({
@@ -251,7 +251,7 @@ const { url, app } = await idio({
   frontend: {
     use: true,
     directory: 'wiki/Front-End/frontend',
-    hotReload: {}, // enable reload
+    hotReload: true, // enable reload
   },
 })
 ```
@@ -271,11 +271,12 @@ export default class Example extends Component {
 }
 
 /* IDIO HOT RELOAD */
-if (window.idioHotReload) {
-  let i = 0
+import { idioHotReload } from '/hot-reload'
+if (idioHotReload) {
+  let _idio = 0
   idioHotReload('wiki/Front-End/frontend/Example.jsx', async () => {
-    i++
-    const module = await import(`./Example?ihr=${i}`)
+    _idio++
+    const module = await import(`./Example?ihr=${_idio}`)
 
     return {
       module,
@@ -286,6 +287,8 @@ if (window.idioHotReload) {
   })
 }
 ```
+
+<kbd>🖥 [Read more](https://github.com/idiocc/frontend#hot-reload)</kbd>
 
 <p align="center"><a href="#table-of-contents">
   [[/.documentary/section-breaks/2.svg]]
